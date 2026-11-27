@@ -3,6 +3,7 @@ package com.example.cestacerta
 import android.content.Intent
 import android.os.Bundle
 import android.util.Patterns
+import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
@@ -11,12 +12,24 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.credentials.CredentialManager
+import androidx.credentials.CustomCredential
+import androidx.credentials.GetCredentialRequest
+import androidx.credentials.exceptions.GetCredentialCancellationException
+import androidx.credentials.exceptions.GetCredentialException
+import androidx.credentials.exceptions.NoCredentialException
 import androidx.lifecycle.lifecycleScope
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.android.material.button.MaterialButton
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.exception.AuthErrorCode
 import io.github.jan.supabase.auth.exception.AuthRestException
+import io.github.jan.supabase.auth.providers.Google
 import io.github.jan.supabase.auth.providers.builtin.Email
+import io.github.jan.supabase.auth.providers.builtin.IDToken
+import java.security.MessageDigest
+import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
@@ -47,9 +60,8 @@ class LoginActivity : AppCompatActivity() {
             startActivity(Intent(this, RecuperacaoSenhaActivity::class.java))
         }
 
-        findViewById<ImageView>(R.id.ivSocialApps).setOnClickListener {
-            Toast.makeText(this, "Login social (em breve)", Toast.LENGTH_SHORT).show()
-        }
+        val ivLoginGoogle = findViewById<ImageView>(R.id.ivLoginGoogle)
+        ivLoginGoogle.setOnClickListener { entrarComGoogle(ivLoginGoogle) }
 
         findViewById<TextView>(R.id.tvCadastro).setOnClickListener {
             startActivity(Intent(this, CadastroUsuarioActivity::class.java))
@@ -69,9 +81,7 @@ class LoginActivity : AppCompatActivity() {
                     email = emailDigitado
                     password = senhaDigitada
                 }
-                val abrir = Intent(this@LoginActivity, InicioActivity::class.java)
-                abrir.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                startActivity(abrir)
+                abrirInicio()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: AuthRestException) {
@@ -87,6 +97,79 @@ class LoginActivity : AppCompatActivity() {
                 botao.isEnabled = true
             }
         }
+    }
+
+    // ---------------------------------------------------------------
+    // LOGIN COM GOOGLE
+    //   1) o Android mostra as contas Google do aparelho (Credential Manager)
+    //      e devolve um "ID token" assinado pelo Google;
+    //   2) o token vai para o Supabase, que confere e cria/entra na conta.
+    //   Na primeira vez, o banco cria o perfil como "cliente" (trigger criar_perfil).
+    // ---------------------------------------------------------------
+    private fun entrarComGoogle(botao: View) {
+        val webClientId = BuildConfig.GOOGLE_WEB_CLIENT_ID
+        if (webClientId.isBlank()) {
+            Toast.makeText(this, "Login com Google ainda não configurado", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        // "Nonce": número aleatório de uso único que impede reaproveitar um token roubado.
+        // O Google recebe a versão embaralhada (SHA-256); o Supabase recebe a original e confere.
+        val nonce = UUID.randomUUID().toString()
+        val nonceHash = MessageDigest.getInstance("SHA-256")
+            .digest(nonce.toByteArray())
+            .joinToString("") { "%02x".format(it) }
+
+        val pedido = GetCredentialRequest.Builder()
+            .addCredentialOption(
+                GetSignInWithGoogleOption.Builder(webClientId)
+                    .setNonce(nonceHash)
+                    .build()
+            )
+            .build()
+
+        botao.isEnabled = false
+        lifecycleScope.launch {
+            try {
+                val resposta = CredentialManager.create(this@LoginActivity)
+                    .getCredential(this@LoginActivity, pedido)
+                val credencial = resposta.credential
+                if (credencial !is CustomCredential ||
+                    credencial.type != GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
+                ) {
+                    Toast.makeText(this@LoginActivity, "Não foi possível entrar com o Google.", Toast.LENGTH_SHORT).show()
+                    return@launch
+                }
+                val tokenGoogle = GoogleIdTokenCredential.createFrom(credencial.data).idToken
+
+                supabase.auth.signInWith(IDToken) {
+                    idToken = tokenGoogle
+                    provider = Google
+                    this.nonce = nonce
+                }
+                abrirInicio()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: GetCredentialCancellationException) {
+                // O usuário fechou a lista de contas: não faz nada
+            } catch (e: NoCredentialException) {
+                Toast.makeText(this@LoginActivity, "Nenhuma conta Google encontrada no aparelho.", Toast.LENGTH_LONG).show()
+            } catch (e: GetCredentialException) {
+                Toast.makeText(this@LoginActivity, "Não foi possível entrar com o Google.", Toast.LENGTH_SHORT).show()
+            } catch (e: AuthRestException) {
+                Toast.makeText(this@LoginActivity, "O servidor recusou o login com Google.", Toast.LENGTH_SHORT).show()
+            } catch (e: Exception) {
+                Toast.makeText(this@LoginActivity, "Erro de conexão. Tente novamente.", Toast.LENGTH_SHORT).show()
+            } finally {
+                botao.isEnabled = true
+            }
+        }
+    }
+
+    private fun abrirInicio() {
+        val abrir = Intent(this, InicioActivity::class.java)
+        abrir.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        startActivity(abrir)
     }
 
     private fun validarCampos(): Boolean {

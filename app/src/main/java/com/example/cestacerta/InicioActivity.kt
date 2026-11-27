@@ -40,6 +40,9 @@ class InicioActivity : AppCompatActivity() {
     private lateinit var tvStatusCategorias: TextView
     private lateinit var tvStatusMercados: TextView
 
+    // Categorias carregadas do banco (usadas também pela busca)
+    private var categoriasCarregadas: List<Categoria> = emptyList()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -55,11 +58,7 @@ class InicioActivity : AppCompatActivity() {
         campoBusca.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
                 val texto = campoBusca.text.toString().trim()
-                if (texto.isNotEmpty()) {
-                    val abrir = Intent(this, CategoriaActivity::class.java)
-                    abrir.putExtra(CategoriaActivity.EXTRA_CATEGORIA, texto)
-                    startActivity(abrir)
-                }
+                if (texto.isNotEmpty()) buscar(texto)
                 true
             } else {
                 false
@@ -79,6 +78,24 @@ class InicioActivity : AppCompatActivity() {
     }
 
     // ---------------------------------------------------------------
+    // BUSCA
+    // ---------------------------------------------------------------
+
+    // Se o texto for exatamente o nome de uma categoria, abre a categoria direto;
+    // senão, abre a tela de busca (categorias, mercados e produtos)
+    private fun buscar(texto: String) {
+        val categoria = categoriasCarregadas.firstOrNull { it.nome.equals(texto, ignoreCase = true) }
+        val abrir = if (categoria != null) {
+            Intent(this, CategoriaActivity::class.java)
+                .putExtra(CategoriaActivity.EXTRA_CATEGORIA, categoria.nome)
+        } else {
+            Intent(this, BuscaActivity::class.java)
+                .putExtra(BuscaActivity.EXTRA_TEXTO, texto)
+        }
+        startActivity(abrir)
+    }
+
+    // ---------------------------------------------------------------
     // CATEGORIAS
     // ---------------------------------------------------------------
     private suspend fun carregarCategorias() {
@@ -90,6 +107,7 @@ class InicioActivity : AppCompatActivity() {
                     order("nome", Order.ASCENDING)
                 }
                 .decodeList<Categoria>()
+            categoriasCarregadas = categorias
 
             listaCategorias.removeAllViews()
             categorias.forEachIndexed { posicao, categoria ->
@@ -165,6 +183,7 @@ class InicioActivity : AppCompatActivity() {
 
         card.setOnClickListener {
             val abrir = Intent(this, MercadoEspecificoActivity::class.java)
+            abrir.putExtra(MercadoEspecificoActivity.EXTRA_ID, mercado.id)
             abrir.putExtra(MercadoEspecificoActivity.EXTRA_NOME, mercado.nome)
             abrir.putExtra(MercadoEspecificoActivity.EXTRA_ENDERECO, mercado.endereco)
             abrir.putExtra(MercadoEspecificoActivity.EXTRA_LOGO, R.drawable.ic_localizacao)

@@ -143,12 +143,13 @@ class CadastroUsuarioActivity : AppCompatActivity() {
         }
         return true
     }
+}
 
-    private fun senhaForte(senha: String): Boolean {
-        return senha.length >= 8 &&
-                senha.count { it.isDigit() } >= 2 &&
-                senha.any { !it.isLetterOrDigit() } &&
-                senha.any { it.isUpperCase() } &&
-                senha.any { it.isLowerCase() }
-    }
+// Regras de senha forte (também usadas na Recuperação de Senha)
+fun senhaForte(senha: String): Boolean {
+    return senha.length >= 8 &&
+            senha.count { it.isDigit() } >= 2 &&
+            senha.any { !it.isLetterOrDigit() } &&
+            senha.any { it.isUpperCase() } &&
+            senha.any { it.isLowerCase() }
 }

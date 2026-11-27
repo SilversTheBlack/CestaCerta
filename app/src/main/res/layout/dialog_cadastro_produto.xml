@@ -78,6 +78,36 @@
             android:importantForAutofill="no"
             android:inputType="textCapSentences" />
 
+        <!-- Produtos já cadastrados com nome parecido (o código preenche).
+             Escolher um evita criar o mesmo produto duas vezes no catálogo. -->
+        <TextView
+            android:id="@+id/tvTituloSugestoes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/ja_cadastrados"
+            android:textColor="@color/cinza_texto"
+            android:textSize="12sp"
+            android:textStyle="italic"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/listaSugestoes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <TextView
+            android:id="@+id/tvProdutoEscolhido"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/usando_produto_existente"
+            android:textColor="@color/verde_primario"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
         <!-- Preço -->
         <TextView
             style="@style/Rotulo"
@@ -90,6 +120,43 @@
             android:hint="@string/hint_preco"
             android:importantForAutofill="no"
             android:inputType="numberDecimal" />
+
+        <!-- Promoção (opcional) -->
+        <TextView
+            style="@style/Rotulo"
+            android:text="@string/preco_promocional_label" />
+
+        <EditText
+            android:id="@+id/etPrecoPromocional"
+            style="@style/Campo"
+            android:digits="0123456789,.R$"
+            android:hint="@string/hint_preco_promocional"
+            android:importantForAutofill="no"
+            android:inputType="numberDecimal" />
+
+        <TextView
+            style="@style/Rotulo"
+            android:layout_marginTop="12dp"
+            android:text="@string/promocao_ate_label" />
+
+        <TextView
+            android:id="@+id/tvPromocaoAte"
+            style="@style/Campo"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:hint="@string/sem_prazo" />
+
+        <!-- Foto do produto (aparece quando o produto tem ou quando o vendedor escolhe uma) -->
+        <ImageView
+            android:id="@+id/ivFotoProduto"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="24dp"
+            android:contentDescription="Foto do produto"
+            android:scaleType="fitCenter"
+            android:visibility="gone" />
 
         <!-- Imagem do produto -->
         <TextView
@@ -122,5 +189,16 @@
             android:textStyle="bold"
             app:backgroundTint="@color/verde_primario"
             app:cornerRadius="@dimen/raio_campo" />
+
+        <!-- Só na edição: tira o produto deste mercado (o produto continua nos outros) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRemover"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="@string/remover_do_mercado"
+            android:textColor="#C62828"
+            android:visibility="gone" />
     </LinearLayout>
 </ScrollView>

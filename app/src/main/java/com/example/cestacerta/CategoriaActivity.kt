@@ -17,6 +17,7 @@ import androidx.lifecycle.lifecycleScope
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.query.Columns
 import io.github.jan.supabase.postgrest.query.Order
+import java.text.NumberFormat
 import java.util.Locale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -26,6 +27,8 @@ class CategoriaActivity : AppCompatActivity() {
         const val EXTRA_CATEGORIA = "categoria"
         private const val LIMITE_MERCADOS = 20
     }
+
+    private val formatoReal = NumberFormat.getCurrencyInstance(Locale("pt", "BR"))
 
     private lateinit var nomeCategoria: String
     private lateinit var listaRanking: LinearLayout
@@ -86,24 +89,36 @@ class CategoriaActivity : AppCompatActivity() {
                 return
             }
 
-            // PASSO 2: buscar o ranking dessa categoria, do mais barato para o mais caro.
+            // PASSO 2: média de preço da categoria em cada mercado, da menor para a maior.
             // SQL equivalente:
-            //   select empresa_id, empresa_nome, endereco, indice_preco, qtd_produtos
-            //   from ranking_categoria where categoria_id = ? order by indice_preco limit 20
-            val ranking = supabase.from("ranking_categoria")
-                .select(Columns.list("empresa_id", "empresa_nome", "endereco", "indice_preco", "qtd_produtos")) {
+            //   select empresa_id, media_preco from resumo_mercado
+            //   where categoria_id = ? order by media_preco limit 20
+            val medias = supabase.from("resumo_mercado")
+                .select(Columns.list("empresa_id", "media_preco")) {
                     filter { eq("categoria_id", categoria.id) }
-                    order("indice_preco", Order.ASCENDING)
+                    order("media_preco", Order.ASCENDING)
                     limit(LIMITE_MERCADOS.toLong())
                 }
-                .decodeList<RankingCategoria>()
+                .decodeList<MediaCategoriaMercado>()
 
-            // PASSO 3: criar um card para cada mercado do ranking
+            // PASSO 3: nome e endereço desses mercados.
+            // SQL equivalente: select id, nome, endereco from empresas where id in (...)
+            val mercados = if (medias.isEmpty()) emptyMap() else supabase.from("empresas")
+                .select(Columns.list("id", "nome", "endereco")) {
+                    filter { isIn("id", medias.map { it.empresaId }) }
+                }
+                .decodeList<Mercado>()
+                .associateBy { it.id }
+
+            // PASSO 4: criar um card para cada mercado, na ordem das médias
             listaRanking.removeAllViews()
-            ranking.forEachIndexed { posicao, item ->
-                listaRanking.addView(criarCardMercado(item, posicao))
+            var posicao = 0
+            for (media in medias) {
+                val mercado = mercados[media.empresaId] ?: continue
+                listaRanking.addView(criarCardMercado(mercado, media.mediaPreco, posicao))
+                posicao++
             }
-            if (ranking.isEmpty()) {
+            if (posicao == 0) {
                 mostrarStatus("Nenhum mercado tem preços nessa categoria ainda.")
             } else {
                 tvStatusRanking.visibility = View.GONE
@@ -115,13 +130,13 @@ class CategoriaActivity : AppCompatActivity() {
         }
     }
 
-    private fun criarCardMercado(item: RankingCategoria, posicao: Int): View {
+    private fun criarCardMercado(mercado: Mercado, mediaPreco: Double, posicao: Int): View {
         // Reaproveita o molde item_mercado_preco.xml (o mesmo usado na tela de Produto Específico)
         val card = layoutInflater.inflate(R.layout.item_mercado_preco, listaRanking, false)
 
         card.findViewById<ImageView>(R.id.ivLogoMercado).setImageResource(R.drawable.ic_localizacao)
-        card.findViewById<TextView>(R.id.tvNomeMercado).text = item.empresaNome
-        card.findViewById<TextView>(R.id.tvPreco).text = textoIndice(item.indicePreco)
+        card.findViewById<TextView>(R.id.tvNomeMercado).text = mercado.nome
+        card.findViewById<TextView>(R.id.tvPreco).text = formatoReal.format(mediaPreco)
 
         // No design original o 1º card fica a 12dp do cabeçalho (o molde usa 22dp entre cards)
         if (posicao == 0) {
@@ -131,22 +146,13 @@ class CategoriaActivity : AppCompatActivity() {
 
         card.setOnClickListener {
             val abrir = Intent(this, MercadoEspecificoActivity::class.java)
-            abrir.putExtra(MercadoEspecificoActivity.EXTRA_NOME, item.empresaNome)
-            abrir.putExtra(MercadoEspecificoActivity.EXTRA_ENDERECO, item.endereco)
+            abrir.putExtra(MercadoEspecificoActivity.EXTRA_ID, mercado.id)
+            abrir.putExtra(MercadoEspecificoActivity.EXTRA_NOME, mercado.nome)
+            abrir.putExtra(MercadoEspecificoActivity.EXTRA_ENDERECO, mercado.endereco)
             abrir.putExtra(MercadoEspecificoActivity.EXTRA_LOGO, R.drawable.ic_localizacao)
             startActivity(abrir)
         }
         return card
-    }
-
-    // Índice 100 = sempre o menor preço; 112.5 = em média 12,5% acima do menor preço
-    private fun textoIndice(indice: Double): String {
-        val acima = indice - 100
-        return if (acima < 0.05) {
-            "Menor preço"
-        } else {
-            String.format(Locale("pt", "BR"), "+%.1f%%", acima)
-        }
     }
 
     private fun mostrarStatus(texto: String) {

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tela de um mercado específico: médias de preço por categoria e localização -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mercado_especifico"
     android:layout_width="match_parent"
@@ -114,131 +115,24 @@
                         android:orientation="vertical"
                         android:paddingEnd="6dp">
 
-                        <!-- Higiene -->
-                        <LinearLayout
-                            android:id="@+id/itemHigiene"
+                        <!-- Mensagem de carregando / erro / lista vazia -->
+                        <TextView
+                            android:id="@+id/tvStatusCategorias"
                             android:layout_width="match_parent"
-                            android:layout_height="65dp"
+                            android:layout_height="wrap_content"
                             android:layout_marginTop="12dp"
-                            android:background="@drawable/bg_caixa_borda"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:foreground="?attr/selectableItemBackground"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="14dp">
+                            android:gravity="center"
+                            android:text="Carregando categorias..."
+                            android:textColor="#666666"
+                            android:textSize="13sp" />
 
-                            <ImageView
-                                android:layout_width="47dp"
-                                android:layout_height="47dp"
-                                android:contentDescription="@null"
-                                android:scaleType="fitCenter"
-                                android:src="@drawable/cat_higiene" />
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="12dp"
-                                android:layout_weight="1"
-                                android:gravity="center"
-                                android:text="@string/cat_higiene"
-                                android:textColor="@color/preto"
-                                android:textSize="@dimen/texto_rotulo"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/tvPrecoHigiene"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textColor="@color/preto"
-                                android:textSize="14sp"
-                                tools:text="R$60,57" />
-                        </LinearLayout>
-
-                        <!-- Limpeza -->
+                        <!-- Categorias: os itens são criados pelo MercadoEspecificoActivity
+                             (molde: item_categoria_mercado.xml) com os dados da view "resumo_mercado" -->
                         <LinearLayout
-                            android:id="@+id/itemLimpeza"
+                            android:id="@+id/listaCategorias"
                             android:layout_width="match_parent"
-                            android:layout_height="65dp"
-                            android:layout_marginTop="20dp"
-                            android:background="@drawable/bg_caixa_borda"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:foreground="?attr/selectableItemBackground"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="14dp">
-
-                            <ImageView
-                                android:layout_width="47dp"
-                                android:layout_height="47dp"
-                                android:contentDescription="@null"
-                                android:scaleType="fitCenter"
-                                android:src="@drawable/cat_limpeza" />
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="12dp"
-                                android:layout_weight="1"
-                                android:gravity="center"
-                                android:text="@string/cat_limpeza"
-                                android:textColor="@color/preto"
-                                android:textSize="@dimen/texto_rotulo"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/tvPrecoLimpeza"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textColor="@color/preto"
-                                android:textSize="14sp"
-                                tools:text="R$70,18" />
-                        </LinearLayout>
-
-                        <!-- Hortifruti -->
-                        <LinearLayout
-                            android:id="@+id/itemHortifruti"
-                            android:layout_width="match_parent"
-                            android:layout_height="65dp"
-                            android:layout_marginTop="20dp"
-                            android:background="@drawable/bg_caixa_borda"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:foreground="?attr/selectableItemBackground"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="14dp">
-
-                            <ImageView
-                                android:layout_width="47dp"
-                                android:layout_height="47dp"
-                                android:contentDescription="@null"
-                                android:scaleType="fitCenter"
-                                android:src="@drawable/cat_hortifruti" />
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="12dp"
-                                android:layout_weight="1"
-                                android:gravity="center"
-                                android:text="@string/cat_hortifruti"
-                                android:textColor="@color/preto"
-                                android:textSize="@dimen/texto_rotulo"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/tvPrecoHortifruti"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textColor="@color/preto"
-                                android:textSize="14sp"
-                                tools:text="R$50,37" />
-                        </LinearLayout>
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
                     </LinearLayout>
                 </androidx.core.widget.NestedScrollView>
             </LinearLayout>
@@ -267,13 +161,29 @@
                 android:orientation="vertical"
                 android:padding="8dp">
 
-                <ImageView
-                    android:id="@+id/ivMapaLoja"
+                <!-- Imagem fixa (aparece enquanto carrega ou se o mapa não estiver configurado)
+                     e, por cima, o mapa de verdade em "modo lite" (uma foto do mapa, leve) -->
+                <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="120dp"
-                    android:contentDescription="@string/desc_mapa_loja"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/img_mapa" />
+                    android:layout_height="120dp">
+
+                    <ImageView
+                        android:id="@+id/ivMapaLoja"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/desc_mapa_loja"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/img_mapa" />
+
+                    <com.google.android.gms.maps.MapView
+                        android:id="@+id/mapaLoja"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/desc_mapa_loja"
+                        android:visibility="gone"
+                        app:liteMode="true"
+                        app:mapType="normal" />
+                </FrameLayout>
 
                 <LinearLayout
                     android:layout_width="match_parent"

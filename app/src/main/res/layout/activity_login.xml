@@ -124,14 +124,19 @@
                 android:textSize="@dimen/texto_rotulo"
                 android:textStyle="bold" />
 
+            <!-- Login com Google (mesmo tamanho do ícone na imagem antiga: 32dp + 8dp de área de toque) -->
             <ImageView
-                android:id="@+id/ivSocialApps"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:adjustViewBounds="true"
-                android:contentDescription="@string/desc_social_apps"
-                android:src="@drawable/img_apps_clean" />
+                android:id="@+id/ivLoginGoogle"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/desc_google"
+                android:focusable="true"
+                android:padding="8dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/img_google" />
 
             <TextView
                 android:id="@+id/tvCadastro"

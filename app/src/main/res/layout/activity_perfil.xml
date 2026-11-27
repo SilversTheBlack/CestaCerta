@@ -110,6 +110,34 @@
                 android:textSize="@dimen/texto_rotulo"
                 android:textStyle="bold" />
 
+            <!-- Só aparece para contas de vendedor (o PerfilActivity mostra) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCadastrarMercado"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/altura_botao"
+                android:layout_marginTop="24dp"
+                android:text="@string/cadastrar_meu_mercado"
+                android:textColor="@color/branco"
+                android:textSize="@dimen/texto_rotulo"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:backgroundTint="@color/laranja"
+                app:cornerRadius="@dimen/raio_campo" />
+
+            <!-- Mercados do vendedor (o PerfilActivity cria os cartões com o molde item_mercado_inicio.xml) -->
+            <TextView
+                android:id="@+id/tvTituloMeusMercados"
+                style="@style/Rotulo"
+                android:text="@string/meus_mercados"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/listaMeusMercados"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone" />
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSair"
                 android:layout_width="match_parent"

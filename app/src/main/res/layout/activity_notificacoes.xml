@@ -19,6 +19,18 @@
 
             <include layout="@layout/layout_cabecalho" />
 
+            <TextView
+                android:id="@+id/tvStatusNotificacoes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center"
+                android:text="Carregando promoções..."
+                android:textColor="#666666"
+                android:textSize="13sp" />
+
+            <!-- Os cartões são criados pelo NotificacoesActivity
+                 (molde: item_notificacao.xml) com os dados da view "promocoes_ativas" -->
             <LinearLayout
                 android:id="@+id/listaNotificacoes"
                 android:layout_width="match_parent"

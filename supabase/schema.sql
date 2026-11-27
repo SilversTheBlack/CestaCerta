@@ -153,6 +153,58 @@ join empresas e on e.id = b.empresa_id
 group by b.categoria_id, e.id;
 -- uso: select * from ranking_categoria where categoria_id = ? order by indice_preco;
 
+-- Tela "mercado específico": média de preço de cada categoria em um mercado.
+create view resumo_mercado with (security_invoker = true) as
+select
+  pa.empresa_id,
+  c.id                          as categoria_id,
+  c.nome                        as categoria_nome,
+  round(avg(pa.preco_final), 2) as media_preco,
+  count(*)                      as qtd_produtos
+from precos_atuais pa
+join produtos p   on p.id = pa.produto_id
+join categorias c on c.id = p.categoria_id
+group by pa.empresa_id, c.id, c.nome;
+-- uso: select * from resumo_mercado where empresa_id = ? order by categoria_nome;
+
+-- Tela "produtos do mercado": produtos que um mercado vende, com o preço de hoje.
+create view produtos_mercado with (security_invoker = true) as
+select
+  pa.empresa_id,
+  p.categoria_id,
+  p.id          as produto_id,
+  p.nome,
+  p.marca,
+  p.medida,
+  p.imagem_url,
+  pa.preco_final,
+  pa.em_promocao,
+  pa.atualizado_em
+from precos_atuais pa
+join produtos p on p.id = pa.produto_id;
+-- uso: select * from produtos_mercado
+--      where empresa_id = ? and categoria_id = ? and nome ilike '%busca%' order by nome;
+
+-- Tela "notificações": promoções que estão valendo hoje, com o desconto em %.
+create view promocoes_ativas with (security_invoker = true) as
+select
+  e.id                as empresa_id,
+  e.nome              as empresa_nome,
+  p.id                as produto_id,
+  p.nome              as produto_nome,
+  pr.preco,
+  pr.preco_promocional,
+  round((1 - pr.preco_promocional / pr.preco) * 100)::int as desconto,
+  pr.promocao_ate,
+  pr.atualizado_em
+from precos pr
+join empresas e on e.id = pr.empresa_id
+join produtos p on p.id = pr.produto_id
+where pr.preco_promocional is not null
+  and pr.preco_promocional < pr.preco
+  and (pr.promocao_ate is null or pr.promocao_ate >= current_date);
+-- uso: select * from promocoes_ativas order by atualizado_em desc limit 30;
+
 -- ---------------------------------------------------------------------
 -- 6. SEGURANÇA (Row Level Security)
 --    Cliente: só lê. Vendedor: gerencia apenas as próprias empresas/preços.
@@ -185,6 +237,17 @@ create policy "produtos: vendedor cadastra" on produtos
   for insert to authenticated
   with check (exists (select 1 from perfis
                       where id = auth.uid() and tipo = 'vendedor'));
+
+-- Vendedor pode colocar foto em produto que ainda não tem (só a coluna imagem_url)
+create policy "produtos: vendedor coloca foto" on produtos
+  for update to authenticated
+  using (imagem_url is null
+         and exists (select 1 from perfis
+                     where id = auth.uid() and tipo = 'vendedor'))
+  with check (exists (select 1 from perfis
+                      where id = auth.uid() and tipo = 'vendedor'));
+revoke update on produtos from anon, authenticated;
+grant update (imagem_url) on produtos to authenticated;
 
 create policy "precos: leitura pública" on precos
   for select using (true);
@@ -220,6 +283,19 @@ create policy "avatar: dono substitui" on storage.objects
 create policy "avatar: dono apaga" on storage.objects
   for delete to authenticated
   using (bucket_id = 'avatares' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- Fotos de produto: bucket público; cada vendedor envia na própria pasta
+--   produtos/<id do usuário>/<arquivo>.jpg
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('produtos', 'produtos', true, 2097152, array['image/jpeg'])
+on conflict (id) do nothing;
+
+create policy "foto produto: vendedor envia" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'produtos'
+              and (storage.foldername(name))[1] = auth.uid()::text
+              and exists (select 1 from public.perfis
+                          where id = auth.uid() and tipo = 'vendedor'));
 
 -- ---------------------------------------------------------------------
 -- 7. DADOS INICIAIS

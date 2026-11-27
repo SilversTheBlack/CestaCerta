@@ -3,11 +3,11 @@ package com.example.cestacerta
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.Matrix
-import android.media.ExifInterface
 import android.net.Uri
 import android.os.Bundle
+import android.view.View
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -22,10 +22,9 @@ import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.user.UserInfo
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.query.Columns
+import io.github.jan.supabase.postgrest.query.Order
 import io.github.jan.supabase.storage.storage
 import io.ktor.http.ContentType
-import java.io.ByteArrayOutputStream
-import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -45,6 +44,10 @@ class PerfilActivity : AppCompatActivity() {
     private lateinit var tvNome: TextView
     private lateinit var tvEmail: TextView
     private lateinit var tvTipoPerfil: TextView
+    private lateinit var btnCadastrarMercado: MaterialButton
+    private lateinit var tvTituloMeusMercados: TextView
+    private lateinit var listaMeusMercados: LinearLayout
+    private var ehVendedor = false
     private var dadosCarregados = false
 
     private val escolherFoto =
@@ -75,7 +78,17 @@ class PerfilActivity : AppCompatActivity() {
         }
 
         findViewById<TextView>(R.id.tvRedefinirSenha).setOnClickListener {
-            startActivity(Intent(this, RecuperacaoSenhaActivity::class.java))
+            val abrir = Intent(this, RecuperacaoSenhaActivity::class.java)
+            abrir.putExtra(RecuperacaoSenhaActivity.EXTRA_EMAIL, tvEmail.text.toString())
+            startActivity(abrir)
+        }
+
+        tvTituloMeusMercados = findViewById(R.id.tvTituloMeusMercados)
+        listaMeusMercados = findViewById(R.id.listaMeusMercados)
+
+        btnCadastrarMercado = findViewById(R.id.btnCadastrarMercado)
+        btnCadastrarMercado.setOnClickListener {
+            startActivity(Intent(this, CadastroMercadoActivity::class.java))
         }
 
         val btnSair = findViewById<MaterialButton>(R.id.btnSair)
@@ -99,6 +112,8 @@ class PerfilActivity : AppCompatActivity() {
                 launch { carregarFoto(usuario.id) }
                 carregarPerfil(usuario)
             }
+            // Recarrega sempre: o vendedor pode ter acabado de cadastrar um mercado
+            if (ehVendedor) carregarMeusMercados(usuario.id)
         }
     }
 
@@ -111,11 +126,49 @@ class PerfilActivity : AppCompatActivity() {
                 }
                 .decodeSingle<Perfil>()
             tvNome.text = perfil.nome
-            tvTipoPerfil.text = if (perfil.tipo == "vendedor") "Vendedor" else "Cliente"
+            ehVendedor = perfil.tipo == "vendedor"
+            tvTipoPerfil.text = if (ehVendedor) "Vendedor" else "Cliente"
+            // Só vendedor pode cadastrar mercado (o banco também bloqueia cliente)
+            btnCadastrarMercado.visibility = if (ehVendedor) View.VISIBLE else View.GONE
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             Toast.makeText(this, "Não foi possível carregar seu perfil.", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    // Mercados cadastrados por este vendedor; tocar em um abre a tela do mercado.
+    // SQL: select id, nome, endereco from empresas where vendedor_id = ? order by nome
+    private suspend fun carregarMeusMercados(usuarioId: String) {
+        try {
+            val mercados = supabase.from("empresas")
+                .select(Columns.list("id", "nome", "endereco")) {
+                    filter { eq("vendedor_id", usuarioId) }
+                    order("nome", Order.ASCENDING)
+                }
+                .decodeList<Mercado>()
+
+            listaMeusMercados.removeAllViews()
+            for (mercado in mercados) {
+                val card = layoutInflater.inflate(R.layout.item_mercado_inicio, listaMeusMercados, false)
+                card.findViewById<TextView>(R.id.tvNomeMercado).text = mercado.nome
+                card.findViewById<TextView>(R.id.tvEnderecoMercado).text = mercado.endereco
+                card.setOnClickListener {
+                    val abrir = Intent(this, MercadoEspecificoActivity::class.java)
+                    abrir.putExtra(MercadoEspecificoActivity.EXTRA_ID, mercado.id)
+                    abrir.putExtra(MercadoEspecificoActivity.EXTRA_NOME, mercado.nome)
+                    abrir.putExtra(MercadoEspecificoActivity.EXTRA_ENDERECO, mercado.endereco)
+                    startActivity(abrir)
+                }
+                listaMeusMercados.addView(card)
+            }
+            val visivel = if (mercados.isEmpty()) View.GONE else View.VISIBLE
+            tvTituloMeusMercados.visibility = visivel
+            listaMeusMercados.visibility = visivel
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // Sem conexão: deixa a lista como estava
         }
     }
 
@@ -138,7 +191,7 @@ class PerfilActivity : AppCompatActivity() {
         ivFotoPerfil.isEnabled = false
         lifecycleScope.launch {
             try {
-                val bytes = withContext(Dispatchers.IO) { prepararFoto(uri) }
+                val bytes = withContext(Dispatchers.IO) { prepararFoto(uri, TAMANHO_FOTO) }
                 supabase.storage.from(BUCKET_AVATARES).upload(caminhoFoto(usuario.id), bytes) {
                     upsert = true
                     contentType = ContentType.Image.JPEG
@@ -159,43 +212,6 @@ class PerfilActivity : AppCompatActivity() {
         ivFotoPerfil.setPadding(0, 0, 0, 0)
         ivFotoPerfil.scaleType = ImageView.ScaleType.CENTER_CROP
         ivFotoPerfil.setImageBitmap(bitmap)
-    }
-
-    // Reduz a imagem (lado menor = 512px), corrige a rotação da câmera e comprime em JPEG
-    private fun prepararFoto(uri: Uri): ByteArray {
-        val limites = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, limites) }
-
-        var amostra = 1
-        while (limites.outWidth / (amostra * 2) >= TAMANHO_FOTO &&
-            limites.outHeight / (amostra * 2) >= TAMANHO_FOTO
-        ) amostra *= 2
-
-        val original = contentResolver.openInputStream(uri)?.use {
-            BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = amostra })
-        } ?: throw IOException("Imagem inválida")
-
-        val orientacao = contentResolver.openInputStream(uri)?.use {
-            ExifInterface(it).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
-        } ?: ExifInterface.ORIENTATION_NORMAL
-        val rotacao = when (orientacao) {
-            ExifInterface.ORIENTATION_ROTATE_90 -> 90f
-            ExifInterface.ORIENTATION_ROTATE_180 -> 180f
-            ExifInterface.ORIENTATION_ROTATE_270 -> 270f
-            else -> 0f
-        }
-
-        val escala = TAMANHO_FOTO.toFloat() / minOf(original.width, original.height)
-        val matriz = Matrix().apply {
-            if (escala < 1f) postScale(escala, escala)
-            postRotate(rotacao)
-        }
-        val final = Bitmap.createBitmap(original, 0, 0, original.width, original.height, matriz, true)
-
-        return ByteArrayOutputStream().use { saida ->
-            final.compress(Bitmap.CompressFormat.JPEG, 85, saida)
-            saida.toByteArray()
-        }
     }
 
     private fun sair(botao: MaterialButton) {

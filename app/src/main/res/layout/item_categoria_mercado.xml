@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Molde de uma categoria na tela de Mercado Específico
+     (o MercadoEspecificoActivity cria uma cópia para cada linha da view "resumo_mercado") -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="65dp"
+    android:layout_marginTop="20dp"
+    android:background="@drawable/bg_caixa_borda"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="8dp"
+    android:paddingEnd="14dp">
+
+    <ImageView
+        android:id="@+id/ivIconeCategoria"
+        android:layout_width="47dp"
+        android:layout_height="47dp"
+        android:contentDescription="@null"
+        android:scaleType="fitCenter"
+        tools:src="@drawable/cat_higiene" />
+
+    <TextView
+        android:id="@+id/tvNomeCategoria"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:textColor="@color/preto"
+        android:textSize="@dimen/texto_rotulo"
+        android:textStyle="bold"
+        tools:text="Higiene" />
+
+    <TextView
+        android:id="@+id/tvMediaPreco"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/preto"
+        android:textSize="14sp"
+        tools:text="R$60,57" />
+</LinearLayout>

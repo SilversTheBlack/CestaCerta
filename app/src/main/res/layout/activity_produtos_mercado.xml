@@ -66,6 +66,17 @@
                 android:textSize="9sp"
                 android:textStyle="italic" />
 
+            <!-- Só aparece para o vendedor dono do mercado (o ProdutosMercadoActivity mostra) -->
+            <TextView
+                android:id="@+id/tvDicaDono"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:text="@string/dica_editar_produto"
+                android:textColor="@color/verde_primario"
+                android:textSize="11sp"
+                android:visibility="gone" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

@@ -68,6 +68,73 @@
             app:backgroundTint="@color/verde_primario"
             app:cornerRadius="@dimen/raio_campo" />
 
+        <!-- Passo 2: aparece depois que o código é enviado (o RecuperacaoSenhaActivity mostra) -->
+        <LinearLayout
+            android:id="@+id/grupoNovaSenha"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/Rotulo"
+                android:text="@string/codigo_recuperacao_label" />
+
+            <EditText
+                android:id="@+id/etCodigo"
+                style="@style/Campo"
+                android:autofillHints="smsOTPCode"
+                android:hint="@string/hint_codigo"
+                android:inputType="number"
+                android:maxLength="10" />
+
+            <TextView
+                style="@style/Rotulo"
+                android:layout_marginTop="16dp"
+                android:text="@string/nova_senha_label" />
+
+            <EditText
+                android:id="@+id/etNovaSenha"
+                style="@style/Campo"
+                android:autofillHints="newPassword"
+                android:hint="@string/hint_senha_cadastro"
+                android:inputType="textPassword" />
+
+            <TextView
+                style="@style/Rotulo"
+                android:layout_marginTop="16dp"
+                android:text="@string/confirmar_senha_label" />
+
+            <EditText
+                android:id="@+id/etConfirmarSenha"
+                style="@style/Campo"
+                android:autofillHints="newPassword"
+                android:hint="@string/hint_senha_cadastro"
+                android:inputType="textPassword" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/requisitos_senha"
+                android:textColor="@color/preto"
+                android:textSize="12sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSalvarSenha"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/altura_botao"
+                android:layout_marginHorizontal="24dp"
+                android:layout_marginTop="24dp"
+                android:text="@string/salvar_nova_senha"
+                android:textColor="@color/branco"
+                android:textSize="@dimen/texto_rotulo"
+                android:textStyle="bold"
+                app:backgroundTint="@color/verde_primario"
+                app:cornerRadius="@dimen/raio_campo" />
+        </LinearLayout>
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnVoltarInicio"
             android:layout_width="wrap_content"

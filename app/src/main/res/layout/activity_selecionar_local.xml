@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tela de escolher o local do mercado no mapa (aberta pelo Cadastro de Mercado).
+     O pino fica parado no meio da tela; o vendedor arrasta o MAPA até o lugar certo. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/selecionar_local"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/branco">
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/mapa"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Pino fixo no centro: a ponta de baixo do ícone marca o local
+         (o translationY sobe o ícone metade da altura dele) -->
+    <ImageView
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_localizacao"
+        android:translationY="-24dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:layout_margin="16dp"
+        android:background="@drawable/bg_caixa_borda"
+        android:elevation="4dp"
+        android:gravity="center"
+        android:padding="12dp"
+        android:text="@string/arraste_mapa"
+        android:textColor="@color/preto"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_margin="16dp"
+        android:background="@drawable/bg_caixa_borda"
+        android:elevation="4dp"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/tvEnderecoEncontrado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:minLines="2"
+            android:textColor="@color/preto"
+            android:textSize="13sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnUsarLocal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/altura_botao"
+            android:layout_marginTop="8dp"
+            android:text="@string/usar_este_local"
+            android:textColor="@color/branco"
+            android:textSize="@dimen/texto_rotulo"
+            android:textStyle="bold"
+            app:backgroundTint="@color/verde_primario"
+            app:cornerRadius="@dimen/raio_campo" />
+    </LinearLayout>
+</FrameLayout>

@@ -63,7 +63,9 @@
                 android:paddingEnd="16dp"
                 android:paddingBottom="30dp">
 
+                <!-- Cabeçalho da tabela (escondido quando a tela mostra a lista de resultados da busca) -->
                 <LinearLayout
+                    android:id="@+id/cabecalhoMercados"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
@@ -88,6 +90,20 @@
                         android:textStyle="bold" />
                 </LinearLayout>
 
+                <!-- Mensagem de carregando / erro / lista vazia -->
+                <TextView
+                    android:id="@+id/tvStatusMercados"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:text="Carregando mercados..."
+                    android:textColor="#666666"
+                    android:textSize="13sp" />
+
+                <!-- Mercados do mais barato ao mais caro: os cards são criados pelo
+                     ProdutoEspecificoActivity (molde: item_mercado_preco.xml)
+                     com os dados da view "ranking_produto" -->
                 <LinearLayout
                     android:id="@+id/listaMercados"
                     android:layout_width="match_parent"

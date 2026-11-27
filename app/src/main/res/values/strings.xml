@@ -84,4 +84,27 @@
     <string name="nenhum_produto">Nenhum produto encontrado</string>
     <string name="supermercado_label">Supermercado</string>
     <string name="hint_busca_produto">Pesquise pelo nome do produto</string>
+
+    <string name="cadastrar_meu_mercado">Cadastrar meu mercado</string>
+    <string name="codigo_recuperacao_label">Código recebido por e-mail</string>
+    <string name="hint_codigo">123456</string>
+    <string name="nova_senha_label">Nova senha</string>
+    <string name="confirmar_senha_label">Confirme a nova senha</string>
+    <string name="salvar_nova_senha">Salvar nova senha</string>
+    <string name="reenviar_codigo">Reenviar código</string>
+
+    <string name="ja_cadastrados">Já cadastrados no app (toque para usar):</string>
+    <string name="usando_produto_existente">✓ Usando um produto que já existe no app</string>
+    <string name="preco_promocional_label">Preço promocional (opcional)</string>
+    <string name="hint_preco_promocional">R$3,50</string>
+    <string name="promocao_ate_label">Promoção válida até</string>
+    <string name="sem_prazo">Sem prazo (toque para escolher)</string>
+    <string name="remover_do_mercado">Remover deste mercado</string>
+    <string name="trocar_imagem">Trocar imagem</string>
+    <string name="dica_editar_produto">Você é o dono deste mercado: toque e segure um produto para editar o preço.</string>
+    <string name="meus_mercados">Mercados que cadastrei</string>
+
+    <string name="arraste_mapa">Arraste o mapa até o pino ficar em cima do mercado</string>
+    <string name="usar_este_local">Usar este local</string>
+    <string name="local_selecionado">Local escolhido no mapa ✓ (toque para mudar)</string>
 </resources>

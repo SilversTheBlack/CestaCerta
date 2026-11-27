@@ -2,6 +2,7 @@ package com.example.cestacerta
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -9,9 +10,20 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import io.github.jan.supabase.postgrest.from
+import io.github.jan.supabase.postgrest.query.Columns
+import io.github.jan.supabase.postgrest.query.Order
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
 class NotificacoesActivity : AppCompatActivity() {
-    data class Notificacao(val mercado: String, val logo: Int, val mensagem: String)
+    companion object {
+        private const val LIMITE_NOTIFICACOES = 30
+    }
+
+    private lateinit var lista: LinearLayout
+    private lateinit var tvStatus: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,31 +36,75 @@ class NotificacoesActivity : AppCompatActivity() {
             insets
         }
 
-        val notificacoes = listOf(
-            Notificacao("Viva Fresco", R.drawable.mercado_viva_fresco, "Desconto de 20% em Laticínios"),
-            Notificacao("Mercado Central", R.drawable.mercado_central, "Desconto de 5% em Bebidas"),
-            Notificacao("Hipermais", R.drawable.mercado_hipermais, "Desconto de 50% em Doces"),
-            Notificacao("Hipermais", R.drawable.mercado_hipermais, "Desconto de 2% em Salgadinhos"),
-            Notificacao("Viva Fresco", R.drawable.mercado_viva_fresco, "Desconto de 80% em Frios")
-        )
+        lista = findViewById(R.id.listaNotificacoes)
+        tvStatus = findViewById(R.id.tvStatusNotificacoes)
 
-        val lista = findViewById<LinearLayout>(R.id.listaNotificacoes)
-        for (notificacao in notificacoes) {
-            val cartao = layoutInflater.inflate(R.layout.item_notificacao, lista, false)
-            cartao.findViewById<ImageView>(R.id.ivLogoMercado).setImageResource(notificacao.logo)
-            cartao.findViewById<TextView>(R.id.tvNomeMercado).text = notificacao.mercado
-            cartao.findViewById<TextView>(R.id.tvMensagem).text = notificacao.mensagem
-
-            cartao.setOnClickListener {
-                val abrir = Intent(this, MercadoEspecificoActivity::class.java)
-                abrir.putExtra(MercadoEspecificoActivity.EXTRA_NOME, notificacao.mercado)
-                abrir.putExtra(MercadoEspecificoActivity.EXTRA_LOGO, notificacao.logo)
-                abrir.putExtra(MercadoEspecificoActivity.EXTRA_ENDERECO, notificacao.mercado)
-                startActivity(abrir)
-            }
-            lista.addView(cartao)
-        }
+        lifecycleScope.launch { carregarPromocoes() }
 
         configurarBarraInferior()
+    }
+
+    private suspend fun carregarPromocoes() {
+        mostrarStatus("Carregando promoções...")
+        lista.visibility = View.GONE
+        try {
+            // Promoções que valem hoje, das mais recentes para as mais antigas.
+            // SQL equivalente:
+            //   select empresa_nome, produto_id, produto_nome, desconto
+            //   from promocoes_ativas order by atualizado_em desc limit 30
+            val promocoes = supabase.from("promocoes_ativas")
+                .select(Columns.list("empresa_nome", "produto_id", "produto_nome", "desconto")) {
+                    order("atualizado_em", Order.DESCENDING)
+                    limit(LIMITE_NOTIFICACOES.toLong())
+                }
+                .decodeList<PromocaoAtiva>()
+
+            lista.removeAllViews()
+            promocoes.forEach { lista.addView(criarCartao(it)) }
+
+            if (promocoes.isEmpty()) {
+                mostrarStatus("Nenhuma promoção no momento.")
+            } else {
+                tvStatus.visibility = View.GONE
+                lista.visibility = View.VISIBLE
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            mostrarErro()
+        }
+    }
+
+    private fun criarCartao(promocao: PromocaoAtiva): View {
+        val cartao = layoutInflater.inflate(R.layout.item_notificacao, lista, false)
+        // Os mercados ainda não têm logo no banco: usa o ícone de localização
+        cartao.findViewById<ImageView>(R.id.ivLogoMercado).setImageResource(R.drawable.ic_localizacao)
+        cartao.findViewById<TextView>(R.id.tvNomeMercado).text = promocao.empresaNome
+        cartao.findViewById<TextView>(R.id.tvMensagem).text =
+            "Desconto de ${promocao.desconto}% em ${promocao.produtoNome}"
+
+        // Abre o produto, que mostra em quais mercados ele está mais barato
+        cartao.setOnClickListener {
+            val abrir = Intent(this, ProdutoEspecificoActivity::class.java)
+            abrir.putExtra(ProdutoEspecificoActivity.EXTRA_ID_PRODUTO, promocao.produtoId)
+            abrir.putExtra(ProdutoEspecificoActivity.EXTRA_PRODUTO, promocao.produtoNome)
+            startActivity(abrir)
+        }
+        return cartao
+    }
+
+    private fun mostrarStatus(texto: String) {
+        tvStatus.text = texto
+        tvStatus.visibility = View.VISIBLE
+        tvStatus.setOnClickListener(null)
+    }
+
+    // Mostra a mensagem de erro; ao tocar nela, tenta carregar de novo
+    private fun mostrarErro() {
+        tvStatus.text = "Não foi possível carregar. Toque para tentar de novo."
+        tvStatus.visibility = View.VISIBLE
+        tvStatus.setOnClickListener {
+            lifecycleScope.launch { carregarPromocoes() }
+        }
     }
 }

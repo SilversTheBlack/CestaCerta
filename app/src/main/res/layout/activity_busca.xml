@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tela de resultados da busca: categorias, mercados e produtos que batem com o texto.
+     Os cards são criados pelo BuscaActivity com os moldes item_categoria_inicio.xml,
+     item_mercado_inicio.xml e item_produto.xml. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/busca"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/branco"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/margem_tela">
+
+            <include layout="@layout/layout_cabecalho" />
+
+            <EditText
+                android:id="@+id/campoBusca"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_caixa_borda"
+                android:drawableStart="@drawable/ic_busca"
+                android:drawablePadding="10dp"
+                android:hint="Pesquise categoria, produto ou mercado"
+                android:importantForAutofill="no"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:textColor="@color/preto"
+                android:textColorHint="#999999"
+                android:textSize="14sp" />
+
+            <!-- Mensagem de carregando / erro / nada encontrado -->
+            <TextView
+                android:id="@+id/tvStatusBusca"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:text="Buscando..."
+                android:textColor="#666666"
+                android:textSize="13sp" />
+
+            <!-- Categorias -->
+            <TextView
+                android:id="@+id/tvTituloCategorias"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Categorias"
+                android:textColor="@color/preto"
+                android:textSize="@dimen/texto_rotulo"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/listaCategorias"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <!-- Mercados -->
+            <TextView
+                android:id="@+id/tvTituloMercados"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Mercados"
+                android:textColor="@color/preto"
+                android:textSize="@dimen/texto_rotulo"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/listaMercados"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <!-- Produtos -->
+            <TextView
+                android:id="@+id/tvTituloProdutos"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Produtos"
+                android:textColor="@color/preto"
+                android:textSize="@dimen/texto_rotulo"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/listaProdutos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/layout_barra_inferior" />
+</LinearLayout>

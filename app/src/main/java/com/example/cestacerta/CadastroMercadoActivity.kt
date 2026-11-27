@@ -6,8 +6,10 @@ import android.location.Geocoder
 import android.os.Bundle
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -28,6 +30,29 @@ class CadastroMercadoActivity : AppCompatActivity() {
     private lateinit var etRua: EditText
     private lateinit var etBairro: EditText
     private lateinit var etCidade: EditText
+    private lateinit var tvSelecioneMapa: TextView
+
+    // Local escolhido no mapa (latitude, longitude). Se existir, é usado no lugar
+    // de procurar as coordenadas pelo endereço digitado.
+    private var localDoMapa: Pair<Double, Double>? = null
+
+    private val selecionarLocal =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { resultado ->
+            val dados = resultado.data
+            if (resultado.resultCode != RESULT_OK || dados == null) return@registerForActivityResult
+            localDoMapa = Pair(
+                dados.getDoubleExtra(SelecionarLocalActivity.RESULTADO_LATITUDE, 0.0),
+                dados.getDoubleExtra(SelecionarLocalActivity.RESULTADO_LONGITUDE, 0.0)
+            )
+            tvSelecioneMapa.setText(R.string.local_selecionado)
+
+            // Preenche os campos com o endereço do ponto escolhido (quando o Android descobriu)
+            dados.getStringExtra(SelecionarLocalActivity.RESULTADO_RUA)?.let { etRua.setText(it) }
+            dados.getStringExtra(SelecionarLocalActivity.RESULTADO_BAIRRO)?.let { etBairro.setText(it) }
+            dados.getStringExtra(SelecionarLocalActivity.RESULTADO_CIDADE)?.let { etCidade.setText(it) }
+            dados.getStringExtra(SelecionarLocalActivity.RESULTADO_CEP)?.let { etCep.setText(it) }
+            Toast.makeText(this, "Confira o endereço preenchido", Toast.LENGTH_SHORT).show()
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,9 +72,8 @@ class CadastroMercadoActivity : AppCompatActivity() {
         etBairro = findViewById(R.id.etBairro)
         etCidade = findViewById(R.id.etCidade)
 
-        findViewById<LinearLayout>(R.id.cardMapa).setOnClickListener {
-            Toast.makeText(this, "Mapa (em breve)", Toast.LENGTH_SHORT).show()
-        }
+        tvSelecioneMapa = findViewById(R.id.tvSelecioneMapa)
+        findViewById<LinearLayout>(R.id.cardMapa).setOnClickListener { abrirMapa() }
 
         val btnCadastrar = findViewById<MaterialButton>(R.id.btnCadastrar)
         btnCadastrar.setOnClickListener {
@@ -88,11 +112,13 @@ class CadastroMercadoActivity : AppCompatActivity() {
                     return@launch
                 }
 
-                val local = buscarCoordenadas(endereco)
-                if (local == null) {
-                    mostrar("Endereço não encontrado. Confira os dados e tente novamente.")
-                    return@launch
-                }
+                // Coordenadas: as do mapa, se o vendedor escolheu; senão, pelo endereço digitado
+                val (latitude, longitude) = localDoMapa
+                    ?: buscarCoordenadas(endereco)?.let { Pair(it.latitude, it.longitude) }
+                    ?: run {
+                        mostrar("Endereço não encontrado. Confira os dados ou escolha o local no mapa.")
+                        return@launch
+                    }
 
                 supabase.from("empresas").insert(
                     NovaEmpresa(
@@ -100,8 +126,8 @@ class CadastroMercadoActivity : AppCompatActivity() {
                         nome = etNomeEmpresa.text.toString().trim(),
                         cnpj = cnpj,
                         endereco = endereco,
-                        latitude = local.latitude,
-                        longitude = local.longitude
+                        latitude = latitude,
+                        longitude = longitude
                     )
                 )
                 mostrar("Mercado cadastrado!")
@@ -124,12 +150,41 @@ class CadastroMercadoActivity : AppCompatActivity() {
         }
     }
 
+    private fun abrirMapa() {
+        if (BuildConfig.MAPS_API_KEY.isBlank()) {
+            Toast.makeText(this, "Mapa ainda não configurado", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val abrir = Intent(this, SelecionarLocalActivity::class.java)
+        val local = localDoMapa
+        if (local != null) {
+            abrir.putExtra(SelecionarLocalActivity.EXTRA_LATITUDE_INICIAL, local.first)
+            abrir.putExtra(SelecionarLocalActivity.EXTRA_LONGITUDE_INICIAL, local.second)
+        } else {
+            // Começa o mapa perto do que já foi digitado
+            val digitado = listOf(etRua, etBairro, etCidade)
+                .map { it.text.toString().trim() }
+                .filter { it.isNotEmpty() }
+                .joinToString(", ")
+            abrir.putExtra(SelecionarLocalActivity.EXTRA_ENDERECO_INICIAL, digitado)
+        }
+        selecionarLocal.launch(abrir)
+    }
+
+    // Devolve null se o endereço não for encontrado ou se o aparelho não tiver o serviço
     @Suppress("DEPRECATION") // a versão nova de getFromLocationName só existe a partir do Android 13
     private suspend fun buscarCoordenadas(endereco: String): Address? =
-        withContext(Dispatchers.IO) {
-            Geocoder(this@CadastroMercadoActivity)
-                .getFromLocationName(endereco, 1)
-                ?.firstOrNull()
+        try {
+            withContext(Dispatchers.IO) {
+                if (!Geocoder.isPresent()) return@withContext null
+                Geocoder(this@CadastroMercadoActivity)
+                    .getFromLocationName(endereco, 1)
+                    ?.firstOrNull()
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            null
         }
 
     private fun mostrar(mensagem: String) {
