@@ -97,7 +97,7 @@ class ProdutosMercadoActivity : AppCompatActivity() {
 
         idMercado = intent.getLongExtra(EXTRA_ID_MERCADO, -1L).takeIf { it > 0 }
         nomeMercado = intent.getStringExtra(EXTRA_NOME) ?: ""
-        logoMercado = intent.getIntExtra(EXTRA_LOGO, R.drawable.ic_localizacao)
+        logoMercado = intent.getIntExtra(EXTRA_LOGO, R.drawable.ic_pino_mercado)
         nomeCategoria = intent.getStringExtra(EXTRA_CATEGORIA) ?: ""
 
         listaProdutos = findViewById(R.id.listaProdutos)
@@ -113,14 +113,20 @@ class ProdutosMercadoActivity : AppCompatActivity() {
         // Espera o usuário parar de digitar um pouco antes de buscar no banco
         campoBusca.doAfterTextChanged { iniciarBusca(ESPERA_BUSCA_MS) }
 
-        findViewById<MaterialButton>(R.id.btnCadastrarProduto).setOnClickListener {
+        val btnCadastrarProduto = findViewById<MaterialButton>(R.id.btnCadastrarProduto)
+        btnCadastrarProduto.setOnClickListener {
             exigirLogin { lifecycleScope.launch { verificarDonoEAbrirCadastro() } }
         }
 
         iniciarBusca(0)
+        // O botão de cadastrar e a dica de edição só aparecem para o dono do mercado
         lifecycleScope.launch {
             supabase.auth.awaitInitialization()
-            if (verificarDono() == true) tvDicaDono.visibility = View.VISIBLE
+            if (verificarDono() == true) {
+                tvDicaDono.visibility = View.VISIBLE
+                btnCadastrarProduto.visibility = View.VISIBLE
+                mostrarLapis()
+            }
         }
         configurarBarraInferior()
     }
@@ -165,7 +171,8 @@ class ProdutosMercadoActivity : AppCompatActivity() {
                     filter {
                         eq("empresa_id", mercado)
                         if (categoria != null) eq("categoria_id", categoria)
-                        if (busca.isNotEmpty()) ilike("nome", "%$busca%")
+                        // nome_busca = nome sem acento: "cafe" encontra "Café"
+                        if (busca.isNotEmpty()) ilike("nome_busca", "%${semAcento(busca)}%")
                     }
                     order("nome", Order.ASCENDING)
                     limit(LIMITE_PRODUTOS.toLong())
@@ -212,6 +219,16 @@ class ProdutosMercadoActivity : AppCompatActivity() {
         cartao.findViewById<ImageView>(R.id.ivProduto).mostrarFotoProduto(produto.imagemUrl)
         cartao.findViewById<TextView>(R.id.tvNomeProduto).text = nomeComMedida(produto.nome, produto.medida)
         cartao.findViewById<TextView>(R.id.tvPreco).text = formatoReal.format(produto.precoFinal)
+        // Selo "PROMOÇÃO" quando o preço mostrado é o promocional
+        cartao.findViewById<TextView>(R.id.tvSeloPromocao).visibility =
+            if (produto.emPromocao) View.VISIBLE else View.GONE
+
+        // Lápis de editar: só para o dono (se a verificação terminar depois, mostrarLapis() liga)
+        val ivEditar = cartao.findViewById<ImageView>(R.id.ivEditar)
+        ivEditar.visibility = if (souDono) View.VISIBLE else View.GONE
+        ivEditar.setOnClickListener {
+            idMercado?.let { abrirPopupProduto(it, null, produto) }
+        }
 
         cartao.setOnClickListener {
             val abrir = Intent(this, ProdutoEspecificoActivity::class.java)
@@ -227,6 +244,14 @@ class ProdutosMercadoActivity : AppCompatActivity() {
             true
         }
         return cartao
+    }
+
+    // Liga o lápis nos cartões que já estão na tela (a lista pode ter carregado
+    // antes de a verificação de dono terminar)
+    private fun mostrarLapis() {
+        for (i in 0 until listaProdutos.childCount) {
+            listaProdutos.getChildAt(i).findViewById<View>(R.id.ivEditar)?.visibility = View.VISIBLE
+        }
     }
 
     // Mostra a medida junto do nome quando ela ainda não faz parte do nome
@@ -328,7 +353,12 @@ class ProdutosMercadoActivity : AppCompatActivity() {
         val dialog = AlertDialog.Builder(this).setView(view).create()
 
         view.findViewById<ImageView>(R.id.ivLogoMercado).setImageResource(logoMercado)
-        view.findViewById<TextView>(R.id.tvNomeMercado).text = nomeMercado
+        view.findViewById<TextView>(R.id.tvNomeMercado).text =
+            if (nomeCategoria.isNotEmpty()) "$nomeMercado · $nomeCategoria" else nomeMercado
+        view.findViewById<TextView>(R.id.tvTituloDialog).setText(
+            if (existente == null) R.string.titulo_cadastrar_produto else R.string.titulo_editar_produto
+        )
+        view.findViewById<MaterialButton>(R.id.btnCancelar).setOnClickListener { dialog.dismiss() }
 
         val etNome = view.findViewById<EditText>(R.id.etNomeProduto)
         val tvTituloSugestoes = view.findViewById<TextView>(R.id.tvTituloSugestoes)
@@ -367,6 +397,21 @@ class ProdutosMercadoActivity : AppCompatActivity() {
             }
             escolherFoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }
+
+        // A data da promoção só faz sentido com preço promocional: sem ele, o campo fica
+        // apagado e a data escolhida é descartada
+        fun atualizarCampoData() {
+            val temPromocao = etPromocional.text.toString().isNotBlank()
+            tvPromocaoAte.isEnabled = temPromocao
+            tvPromocaoAte.alpha = if (temPromocao) 1f else 0.5f
+            tvPromocaoAte.setHint(if (temPromocao) R.string.sem_prazo else R.string.sem_prazo_desativado)
+            if (!temPromocao) {
+                promocaoAte = null
+                tvPromocaoAte.text = ""
+            }
+        }
+        etPromocional.doAfterTextChanged { atualizarCampoData() }
+        atualizarCampoData()
 
         // Data da promoção: calendário a partir de hoje, com opção "Sem prazo"
         tvPromocaoAte.setOnClickListener {
@@ -572,7 +617,7 @@ class ProdutosMercadoActivity : AppCompatActivity() {
                 .select(Columns.list("id", "nome", "medida", "imagem_url")) {
                     filter {
                         eq("categoria_id", categoria)
-                        ilike("nome", "%$texto%")
+                        ilike("nome_busca", "%${semAcento(texto)}%")
                     }
                     order("nome", Order.ASCENDING)
                     limit(LIMITE_SUGESTOES.toLong())
@@ -604,7 +649,8 @@ class ProdutosMercadoActivity : AppCompatActivity() {
             .select(Columns.list("id", "nome", "medida", "imagem_url")) {
                 filter {
                     eq("categoria_id", categoria)
-                    ilike("nome", nome)
+                    // Sem acento: "Cafe Pilao" é considerado o mesmo produto que "Café Pilão"
+                    ilike("nome_busca", semAcento(nome))
                 }
                 limit(1)
             }

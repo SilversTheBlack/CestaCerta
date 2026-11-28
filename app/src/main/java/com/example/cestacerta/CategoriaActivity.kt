@@ -134,7 +134,7 @@ class CategoriaActivity : AppCompatActivity() {
         // Reaproveita o molde item_mercado_preco.xml (o mesmo usado na tela de Produto Específico)
         val card = layoutInflater.inflate(R.layout.item_mercado_preco, listaRanking, false)
 
-        card.findViewById<ImageView>(R.id.ivLogoMercado).setImageResource(R.drawable.ic_localizacao)
+        card.findViewById<ImageView>(R.id.ivLogoMercado).setImageResource(R.drawable.ic_pino_mercado)
         card.findViewById<TextView>(R.id.tvNomeMercado).text = mercado.nome
         card.findViewById<TextView>(R.id.tvPreco).text = formatoReal.format(mediaPreco)
 
@@ -149,7 +149,7 @@ class CategoriaActivity : AppCompatActivity() {
             abrir.putExtra(MercadoEspecificoActivity.EXTRA_ID, mercado.id)
             abrir.putExtra(MercadoEspecificoActivity.EXTRA_NOME, mercado.nome)
             abrir.putExtra(MercadoEspecificoActivity.EXTRA_ENDERECO, mercado.endereco)
-            abrir.putExtra(MercadoEspecificoActivity.EXTRA_LOGO, R.drawable.ic_localizacao)
+            abrir.putExtra(MercadoEspecificoActivity.EXTRA_LOGO, R.drawable.ic_pino_mercado)
             startActivity(abrir)
         }
         return card

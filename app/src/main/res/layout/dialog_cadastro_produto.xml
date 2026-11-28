@@ -13,57 +13,41 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <!-- Logo + nome do app lado a lado -->
-        <LinearLayout
-            android:layout_width="wrap_content"
+        <!-- Título: "Cadastrar produto" ou "Editar produto" (o código escolhe) -->
+        <TextView
+            android:id="@+id/tvTituloDialog"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="8dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:text="@string/titulo_cadastrar_produto"
+            android:textColor="@color/verde"
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
-            <ImageView
-                android:layout_width="@dimen/tamanho_logo_cadastro"
-                android:layout_height="@dimen/tamanho_logo_cadastro"
-                android:contentDescription="@string/desc_logo"
-                android:src="@drawable/logo_grande_clean" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:text="@string/app_name"
-                android:textColor="@color/verde_primario"
-                android:textSize="@dimen/texto_titulo"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <!-- Mercado onde o produto será cadastrado (preenchido pelo código) -->
+        <!-- Mercado e categoria onde o produto será cadastrado (preenchido pelo código) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="4dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <ImageView
                 android:id="@+id/ivLogoMercado"
-                android:layout_width="56dp"
-                android:layout_height="40dp"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
                 android:contentDescription="@string/desc_logo_mercado"
                 android:scaleType="fitCenter"
-                tools:src="@drawable/mercado_hipermais" />
+                tools:src="@drawable/ic_pino_mercado" />
 
             <TextView
                 android:id="@+id/tvNomeMercado"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
                 android:layout_weight="1"
-                android:gravity="center"
-                android:textColor="@color/preto"
+                android:textColor="@color/cinza_texto"
                 android:textSize="@dimen/texto_pequeno"
-                android:textStyle="italic"
-                tools:text="Hypermais" />
+                tools:text="Mercado do Bairro · Bebidas" />
         </LinearLayout>
 
         <!-- Nome do produto -->
@@ -164,15 +148,17 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="24dp"
             android:background="@drawable/bg_input"
             android:clickable="true"
             android:focusable="true"
-            android:paddingHorizontal="16dp"
-            android:paddingVertical="4dp"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="8dp"
             android:text="@string/insira_imagem_aqui"
             android:textColor="@color/cinza_texto"
-            android:textSize="12sp"
+            android:textSize="14sp"
             android:textStyle="italic" />
 
         <!-- Botão -->
@@ -189,6 +175,16 @@
             android:textStyle="bold"
             app:backgroundTint="@color/verde_primario"
             app:cornerRadius="@dimen/raio_campo" />
+
+        <!-- Fecha o pop-up sem salvar -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCancelar"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="@string/cancelar"
+            android:textColor="@color/cinza_texto" />
 
         <!-- Só na edição: tira o produto deste mercado (o produto continua nos outros) -->
         <com.google.android.material.button.MaterialButton

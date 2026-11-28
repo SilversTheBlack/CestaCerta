@@ -63,7 +63,7 @@
                 android:layout_marginTop="8dp"
                 android:text="@string/preco_atualizado"
                 android:textColor="@color/cinza_texto"
-                android:textSize="9sp"
+                android:textSize="12sp"
                 android:textStyle="italic" />
 
             <!-- Só aparece para o vendedor dono do mercado (o ProdutosMercadoActivity mostra) -->
@@ -74,7 +74,7 @@
                 android:layout_marginBottom="4dp"
                 android:text="@string/dica_editar_produto"
                 android:textColor="@color/verde_primario"
-                android:textSize="11sp"
+                android:textSize="12sp"
                 android:visibility="gone" />
 
             <LinearLayout
@@ -131,8 +131,10 @@
                     android:visibility="gone" />
             </LinearLayout>
 
+            <!-- Só aparece para o vendedor dono do mercado (o ProdutosMercadoActivity mostra) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCadastrarProduto"
+                android:visibility="gone"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/altura_botao"
                 android:layout_gravity="center_horizontal"

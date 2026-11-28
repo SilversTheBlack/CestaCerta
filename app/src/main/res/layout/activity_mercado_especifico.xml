@@ -23,49 +23,39 @@
             android:orientation="vertical"
             android:padding="@dimen/margem_tela">
 
-            <!-- Logo + nome do app lado a lado -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="@dimen/tamanho_logo_cadastro"
-                    android:layout_height="@dimen/tamanho_logo_cadastro"
-                    android:contentDescription="@string/desc_logo"
-                    android:src="@drawable/logo_grande_clean" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:text="@string/app_name"
-                    android:textColor="@color/verde_primario"
-                    android:textSize="@dimen/texto_titulo"
-                    android:textStyle="bold" />
-            </LinearLayout>
+            <include layout="@layout/layout_cabecalho" />
 
             <!-- Mercado (preenchido pelo código) -->
             <ImageView
                 android:id="@+id/ivLogoMercado"
-                android:layout_width="96dp"
-                android:layout_height="96dp"
-                android:layout_marginTop="20dp"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginTop="16dp"
                 android:contentDescription="@string/desc_logo_mercado"
                 android:scaleType="fitCenter"
-                tools:src="@drawable/mercado_hipermais" />
+                tools:src="@drawable/ic_pino_mercado" />
 
             <TextView
                 android:id="@+id/tvNomeMercado"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
                 android:textColor="@color/preto"
-                android:textSize="@dimen/texto_rotulo"
+                android:textSize="18sp"
                 android:textStyle="bold"
                 tools:text="Hipermais" />
+
+            <!-- Endereço do mercado (preenchido pelo código) -->
+            <TextView
+                android:id="@+id/tvEnderecoMercado"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:textColor="@color/cinza_texto"
+                android:textSize="13sp"
+                tools:text="Rua das Flores, 123 - Centro - São Paulo" />
 
             <!-- Painel com as médias de preço por categoria -->
             <LinearLayout
@@ -101,40 +91,32 @@
                         android:textSize="14sp" />
                 </LinearLayout>
 
-                <!-- Lista com rolagem própria (altura fixa, como no protótipo) -->
-                <androidx.core.widget.NestedScrollView
+                <!-- A lista cresce com o conteúdo e rola junto com a tela inteira
+                     (antes ficava numa caixa de 230dp com rolagem própria) -->
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="230dp"
-                    android:fadeScrollbars="false"
-                    android:scrollbarStyle="outsideOverlay"
-                    android:scrollbars="vertical">
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
 
-                    <LinearLayout
+                    <!-- Mensagem de carregando / erro / lista vazia -->
+                    <TextView
+                        android:id="@+id/tvStatusCategorias"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:paddingEnd="6dp">
+                        android:layout_marginTop="12dp"
+                        android:gravity="center"
+                        android:text="Carregando categorias..."
+                        android:textColor="#666666"
+                        android:textSize="13sp" />
 
-                        <!-- Mensagem de carregando / erro / lista vazia -->
-                        <TextView
-                            android:id="@+id/tvStatusCategorias"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="12dp"
-                            android:gravity="center"
-                            android:text="Carregando categorias..."
-                            android:textColor="#666666"
-                            android:textSize="13sp" />
-
-                        <!-- Categorias: os itens são criados pelo MercadoEspecificoActivity
-                             (molde: item_categoria_mercado.xml) com os dados da view "resumo_mercado" -->
-                        <LinearLayout
-                            android:id="@+id/listaCategorias"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical" />
-                    </LinearLayout>
-                </androidx.core.widget.NestedScrollView>
+                    <!-- Categorias: os itens são criados pelo MercadoEspecificoActivity
+                         (molde: item_categoria_mercado.xml) com os dados da view "resumo_mercado" -->
+                    <LinearLayout
+                        android:id="@+id/listaCategorias"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
             </LinearLayout>
 
             <!-- Localização -->
@@ -246,8 +228,7 @@
             android:scaleType="fitCenter"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Notificações"
-            android:src="@drawable/nav_notificacoes"
-            android:tint="#F57C00" />
+            android:src="@drawable/nav_notificacoes" />
 
         <View
             android:layout_width="1dp"

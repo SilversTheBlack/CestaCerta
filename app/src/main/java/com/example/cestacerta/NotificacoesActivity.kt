@@ -14,6 +14,10 @@ import androidx.lifecycle.lifecycleScope
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.query.Columns
 import io.github.jan.supabase.postgrest.query.Order
+import java.text.NumberFormat
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
@@ -21,6 +25,9 @@ class NotificacoesActivity : AppCompatActivity() {
     companion object {
         private const val LIMITE_NOTIFICACOES = 30
     }
+
+    private val formatoReal = NumberFormat.getCurrencyInstance(Locale("pt", "BR"))
+    private val formatoData = DateTimeFormatter.ofPattern("dd/MM")
 
     private lateinit var lista: LinearLayout
     private lateinit var tvStatus: TextView
@@ -53,7 +60,12 @@ class NotificacoesActivity : AppCompatActivity() {
             //   select empresa_nome, produto_id, produto_nome, desconto
             //   from promocoes_ativas order by atualizado_em desc limit 30
             val promocoes = supabase.from("promocoes_ativas")
-                .select(Columns.list("empresa_nome", "produto_id", "produto_nome", "desconto")) {
+                .select(
+                    Columns.list(
+                        "empresa_nome", "produto_id", "produto_nome", "desconto",
+                        "preco", "preco_promocional", "promocao_ate", "imagem_url"
+                    )
+                ) {
                     order("atualizado_em", Order.DESCENDING)
                     limit(LIMITE_NOTIFICACOES.toLong())
                 }
@@ -77,11 +89,18 @@ class NotificacoesActivity : AppCompatActivity() {
 
     private fun criarCartao(promocao: PromocaoAtiva): View {
         val cartao = layoutInflater.inflate(R.layout.item_notificacao, lista, false)
-        // Os mercados ainda não têm logo no banco: usa o ícone de localização
-        cartao.findViewById<ImageView>(R.id.ivLogoMercado).setImageResource(R.drawable.ic_localizacao)
+        // Foto do produto em promoção (ícone genérico se ele não tiver foto)
+        cartao.findViewById<ImageView>(R.id.ivLogoMercado).mostrarFotoProduto(promocao.imagemUrl)
         cartao.findViewById<TextView>(R.id.tvNomeMercado).text = promocao.empresaNome
         cartao.findViewById<TextView>(R.id.tvMensagem).text =
-            "Desconto de ${promocao.desconto}% em ${promocao.produtoNome}"
+            "-${promocao.desconto}% em ${promocao.produtoNome}"
+
+        // "R$ 3,50  (antes R$ 4,20) · até 12/12"
+        val validade = promocao.promocaoAte
+            ?.let { " · até " + LocalDate.parse(it).format(formatoData) }
+            ?: ""
+        cartao.findViewById<TextView>(R.id.tvPrecos).text =
+            "${formatoReal.format(promocao.precoPromocional)}  (antes ${formatoReal.format(promocao.preco)})$validade"
 
         // Abre o produto, que mostra em quais mercados ele está mais barato
         cartao.setOnClickListener {

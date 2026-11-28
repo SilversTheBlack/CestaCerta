@@ -132,7 +132,8 @@ class ProdutoEspecificoActivity : AppCompatActivity() {
 
     // Busca na tabela "produtos".
     // coluna "id"   -> SQL: select id, nome, medida from produtos where id = ?
-    // coluna "nome" -> SQL: select id, nome, medida from produtos where nome ilike ? order by nome limit ?
+    // coluna "nome" -> SQL: select id, nome, medida from produtos where nome_busca ilike ? order by nome limit ?
+    //                 (nome_busca = nome sem acento: "cafe" encontra "Café")
     // exigirPreco = true traz só produtos com preço em algum mercado:
     //   "precos!inner()" é um JOIN com a tabela precos que não traz nenhuma coluna dela,
     //   só descarta os produtos que não têm nenhuma linha lá (e não repete produto).
@@ -146,7 +147,7 @@ class ProdutoEspecificoActivity : AppCompatActivity() {
         return supabase.from("produtos")
             .select(Columns.raw(colunas)) {
                 filter {
-                    if (coluna == "id") eq("id", valor.toLong()) else ilike("nome", valor)
+                    if (coluna == "id") eq("id", valor.toLong()) else ilike("nome_busca", semAcento(valor))
                 }
                 order("nome", Order.ASCENDING)
                 limit(limite.toLong())
@@ -211,9 +212,12 @@ class ProdutoEspecificoActivity : AppCompatActivity() {
 
     private fun criarCardMercado(item: RankingProduto, posicao: Int): View {
         val cartao = layoutInflater.inflate(R.layout.item_mercado_preco, listaMercados, false)
-        cartao.findViewById<ImageView>(R.id.ivLogoMercado).setImageResource(R.drawable.ic_localizacao)
+        cartao.findViewById<ImageView>(R.id.ivLogoMercado).setImageResource(R.drawable.ic_pino_mercado)
         cartao.findViewById<TextView>(R.id.tvNomeMercado).text = item.empresaNome
         cartao.findViewById<TextView>(R.id.tvPreco).text = formatoReal.format(item.precoFinal)
+        // Selo "PROMOÇÃO" quando o preço deste mercado é promocional
+        cartao.findViewById<TextView>(R.id.tvSeloPromocao).visibility =
+            if (item.emPromocao) View.VISIBLE else View.GONE
 
         // O status fica acima da lista; sem ele, o 1º card fica a 12dp do cabeçalho
         if (posicao == 0) {
@@ -226,7 +230,7 @@ class ProdutoEspecificoActivity : AppCompatActivity() {
             abrir.putExtra(MercadoEspecificoActivity.EXTRA_ID, item.empresaId)
             abrir.putExtra(MercadoEspecificoActivity.EXTRA_NOME, item.empresaNome)
             abrir.putExtra(MercadoEspecificoActivity.EXTRA_ENDERECO, item.endereco)
-            abrir.putExtra(MercadoEspecificoActivity.EXTRA_LOGO, R.drawable.ic_localizacao)
+            abrir.putExtra(MercadoEspecificoActivity.EXTRA_LOGO, R.drawable.ic_pino_mercado)
             startActivity(abrir)
         }
         return cartao

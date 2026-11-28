@@ -21,31 +21,7 @@
             android:orientation="vertical"
             android:padding="@dimen/margem_tela">
 
-            <!-- Logo + nome do app lado a lado -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="8dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:id="@+id/ivLogo"
-                    android:layout_width="@dimen/tamanho_logo_cadastro"
-                    android:layout_height="@dimen/tamanho_logo_cadastro"
-                    android:contentDescription="@string/desc_logo"
-                    android:src="@drawable/logo_grande_clean" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:text="@string/app_name"
-                    android:textColor="@color/verde_primario"
-                    android:textSize="@dimen/texto_titulo"
-                    android:textStyle="bold" />
-            </LinearLayout>
+            <include layout="@layout/layout_cabecalho" />
 
             <!-- Título -->
             <TextView
@@ -141,13 +117,12 @@
                 android:hint="@string/hint_cidade"
                 android:inputType="textCapWords" />
 
-            <!-- OU -->
+            <!-- O mapa complementa o endereço (não é um OU) -->
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
                 android:layout_marginTop="24dp"
-                android:text="@string/ou"
+                android:text="@string/mapa_complementar"
                 android:textColor="@color/preto"
                 android:textSize="@dimen/texto_rotulo"
                 android:textStyle="bold" />

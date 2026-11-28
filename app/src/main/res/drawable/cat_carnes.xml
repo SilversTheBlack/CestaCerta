@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Categoria Carnes: coxa de frango (carne redonda + osso) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFBE9E7"
+        android:pathData="M0,12a12,12 0 1,0 24,0a12,12 0 1,0 -24,0z" />
+    <!-- osso -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M11,13L7.5,16.5"
+        android:strokeColor="#FFBCAAA4"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.6" />
+    <path
+        android:fillColor="#FFBCAAA4"
+        android:pathData="M5.4,16.2a1.1,1.1 0 1,0 2.2,0a1.1,1.1 0 1,0 -2.2,0zM6.9,17.7a1.1,1.1 0 1,0 2.2,0a1.1,1.1 0 1,0 -2.2,0z" />
+    <!-- carne -->
+    <path
+        android:fillColor="#FFD84315"
+        android:pathData="M10,10a4.5,4.5 0 1,0 9,0a4.5,4.5 0 1,0 -9,0z" />
+</vector>

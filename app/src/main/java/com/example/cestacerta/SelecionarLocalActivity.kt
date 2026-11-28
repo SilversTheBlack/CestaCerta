@@ -4,6 +4,7 @@ import android.content.Intent
 import android.location.Address
 import android.location.Geocoder
 import android.os.Bundle
+import android.view.View
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -15,6 +16,7 @@ import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.material.button.MaterialButton
+import java.util.Locale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -69,12 +71,29 @@ class SelecionarLocalActivity : AppCompatActivity() {
             mapa = mapaPronto
             mapaPronto.uiSettings.isZoomControlsEnabled = true
             mapaPronto.uiSettings.isMapToolbarEnabled = false
+            fragmento.view?.post { afastarDosCartoes(mapaPronto, fragmento) }
             // Toda vez que o mapa para de mexer, descobre o endereço do centro
             mapaPronto.setOnCameraIdleListener { descobrirEndereco(mapaPronto.cameraPosition.target) }
             posicionarInicio(mapaPronto)
         }
 
         findViewById<MaterialButton>(R.id.btnUsarLocal).setOnClickListener { devolverLocal() }
+    }
+
+    // Margem interna do mapa para o logo do Google e os botões de zoom não ficarem
+    // escondidos atrás dos cartões de cima e de baixo.
+    // A margem é IGUAL em cima e embaixo: o Google Maps usa o centro da área sem margem
+    // como ponto escolhido, e ele precisa continuar no centro da tela, onde está o pino.
+    private fun afastarDosCartoes(mapa: GoogleMap, fragmento: SupportMapFragment) {
+        val areaMapa = fragmento.view ?: return
+        val cardDica = findViewById<View>(R.id.cardDica)
+        val cardInferior = findViewById<View>(R.id.cardInferior)
+        val margemCima = cardDica.bottom - areaMapa.top
+        val margemBaixo = areaMapa.bottom - cardInferior.top
+        // + 12dp de folga: o logo do Google fica encostado na borda da margem
+        val folga = (12 * resources.displayMetrics.density).toInt()
+        val margem = maxOf(margemCima, margemBaixo, 0) + folga
+        mapa.setPadding(0, margem, 0, margem)
     }
 
     // Começa no local já escolhido antes; senão, no endereço digitado; senão, em São Paulo
@@ -134,7 +153,8 @@ class SelecionarLocalActivity : AppCompatActivity() {
     private suspend fun geocoder(consulta: Geocoder.() -> Address?): Address? =
         try {
             withContext(Dispatchers.IO) {
-                if (Geocoder.isPresent()) Geocoder(this@SelecionarLocalActivity).consulta() else null
+                // pt-BR: endereço em português ("Brasil", não "Brazil")
+                if (Geocoder.isPresent()) Geocoder(this@SelecionarLocalActivity, Locale("pt", "BR")).consulta() else null
             }
         } catch (e: CancellationException) {
             throw e

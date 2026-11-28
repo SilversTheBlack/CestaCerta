@@ -32,17 +32,31 @@
                 android:textSize="22sp"
                 android:textStyle="bold" />
 
-            <ImageView
-                android:id="@+id/ivFotoPerfil"
-                android:layout_width="97dp"
-                android:layout_height="97dp"
+            <!-- Foto + selo de câmera no canto (mostra que dá para trocar a foto tocando nela) -->
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/bg_avatar"
-                android:contentDescription="@string/desc_foto_perfil"
-                android:padding="20dp"
-                android:scaleType="fitCenter"
-                android:src="@drawable/nav_perfil" />
+                android:layout_marginTop="16dp">
+
+                <ImageView
+                    android:id="@+id/ivFotoPerfil"
+                    android:layout_width="97dp"
+                    android:layout_height="97dp"
+                    android:background="@drawable/bg_avatar"
+                    android:contentDescription="@string/desc_trocar_foto"
+                    android:padding="20dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/nav_perfil" />
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_gravity="bottom|end"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_camera" />
+            </FrameLayout>
 
             <TextView
                 style="@style/Rotulo"
@@ -84,7 +98,8 @@
                 android:id="@+id/tvRedefinirSenha"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
                 android:paddingVertical="4dp"
                 android:text="@string/redefinir_senha"
                 android:textColor="@color/preto"
@@ -99,14 +114,13 @@
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
+            <!-- Só informação (não é botão): texto simples em verde -->
             <TextView
                 android:id="@+id/tvTipoPerfil"
                 android:layout_width="match_parent"
-                android:layout_height="39dp"
-                android:layout_marginTop="14dp"
-                android:background="@drawable/bg_tipo_perfil"
-                android:gravity="center"
-                android:textColor="@color/preto"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/verde"
                 android:textSize="@dimen/texto_rotulo"
                 android:textStyle="bold" />
 

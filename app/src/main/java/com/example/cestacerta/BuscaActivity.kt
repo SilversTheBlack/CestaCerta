@@ -94,36 +94,37 @@ class BuscaActivity : AppCompatActivity() {
         }
         mostrarStatus("Buscando...")
         try {
-            val padrao = "%$texto%"
+            // Busca na coluna nome_busca (nome sem acento, em minúsculas): "cafe" encontra "Café"
+            val padrao = "%${semAcento(texto)}%"
 
             // As três buscas rodam ao mesmo tempo (async) e esperamos todas (await)
             val (categorias, mercados, produtos) = coroutineScope {
-                // SQL: select id, nome, icone from categorias where nome ilike '%texto%' order by nome
+                // SQL: select id, nome, icone from categorias where nome_busca ilike '%texto%' order by nome
                 val categorias = async {
                     supabase.from("categorias")
                         .select(Columns.list("id", "nome", "icone")) {
-                            filter { ilike("nome", padrao) }
+                            filter { ilike("nome_busca", padrao) }
                             order("nome", Order.ASCENDING)
                         }
                         .decodeList<Categoria>()
                 }
-                // SQL: select id, nome, endereco from empresas where nome ilike '%texto%' order by nome limit 10
+                // SQL: select id, nome, endereco from empresas where nome_busca ilike '%texto%' order by nome limit 10
                 val mercados = async {
                     supabase.from("empresas")
                         .select(Columns.list("id", "nome", "endereco")) {
-                            filter { ilike("nome", padrao) }
+                            filter { ilike("nome_busca", padrao) }
                             order("nome", Order.ASCENDING)
                             limit(LIMITE_MERCADOS.toLong())
                         }
                         .decodeList<Mercado>()
                 }
                 // Só produtos com preço em algum mercado ("precos!inner()": JOIN sem trazer colunas)
-                // SQL: select id, nome, medida, imagem_url from produtos where nome ilike '%texto%'
+                // SQL: select id, nome, medida, imagem_url from produtos where nome_busca ilike '%texto%'
                 //      and exists (preço) order by nome limit 20
                 val produtos = async {
                     supabase.from("produtos")
                         .select(Columns.raw("id, nome, medida, imagem_url, precos!inner()")) {
-                            filter { ilike("nome", padrao) }
+                            filter { ilike("nome_busca", padrao) }
                             order("nome", Order.ASCENDING)
                             limit(LIMITE_PRODUTOS.toLong())
                         }
@@ -222,7 +223,7 @@ class BuscaActivity : AppCompatActivity() {
                 .putExtra(MercadoEspecificoActivity.EXTRA_ID, mercado.id)
                 .putExtra(MercadoEspecificoActivity.EXTRA_NOME, mercado.nome)
                 .putExtra(MercadoEspecificoActivity.EXTRA_ENDERECO, mercado.endereco)
-                .putExtra(MercadoEspecificoActivity.EXTRA_LOGO, R.drawable.ic_localizacao)
+                .putExtra(MercadoEspecificoActivity.EXTRA_LOGO, R.drawable.ic_pino_mercado)
         )
     }
 

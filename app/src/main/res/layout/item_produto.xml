@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Cartão de produto: foto | nome | preço (+ selo de promoção) | lápis (só para o dono do mercado) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -27,19 +28,59 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:layout_weight="1"
+        android:ellipsize="end"
         android:maxLines="2"
         android:textColor="@color/preto"
         android:textSize="16sp"
         android:textStyle="bold"
         tools:text="Detergente Silva" />
 
-    <TextView
-        android:id="@+id/tvPreco"
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
-        android:textColor="@color/preto"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        tools:text="R$2,19" />
+        android:gravity="end"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvPreco"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/preto"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            tools:text="R$2,19" />
+
+        <!-- Aparece quando o preço mostrado é de promoção -->
+        <TextView
+            android:id="@+id/tvSeloPromocao"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:background="@drawable/bg_selo_promocao"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="1dp"
+            android:text="@string/selo_promocao"
+            android:textColor="@color/branco"
+            android:textSize="9sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <!-- Só para o vendedor dono do mercado: abre a edição do preço -->
+    <ImageView
+        android:id="@+id/ivEditar"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginEnd="-8dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:contentDescription="@string/desc_editar_preco"
+        android:focusable="true"
+        android:padding="9dp"
+        android:src="@drawable/ic_editar"
+        android:visibility="gone"
+        tools:visibility="visible" />
 </LinearLayout>

@@ -20,6 +20,15 @@
             <include layout="@layout/layout_cabecalho" />
 
             <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/promocoes_titulo"
+                android:textColor="@color/verde"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
                 android:id="@+id/tvStatusNotificacoes"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

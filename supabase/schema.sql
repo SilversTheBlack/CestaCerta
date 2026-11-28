@@ -4,6 +4,14 @@
 -- =====================================================================
 
 create extension if not exists pg_trgm;   -- busca de produtos por nome
+create extension if not exists unaccent with schema extensions;   -- busca sem acento
+
+-- Nome "normalizado" para busca: sem acento e em minúsculas ("Café" -> "cafe").
+-- Usado nas colunas calculadas nome_busca (o app busca nelas).
+create or replace function public.sem_acento(texto text) returns text
+language sql immutable parallel safe strict
+set search_path = public, extensions
+as $$ select lower(unaccent('unaccent', texto)) $$;
 
 -- ---------------------------------------------------------------------
 -- 1. PERFIS (complementa auth.users, que o Supabase Auth já cria)
@@ -49,7 +57,8 @@ create table empresas (
   latitude         double precision not null,
   longitude        double precision not null,
   google_place_id  text,                       -- opcional, vindo da API do Maps
-  criado_em        timestamptz not null default now()
+  criado_em        timestamptz not null default now(),
+  nome_busca       text generated always as (public.sem_acento(nome)) stored
 );
 
 -- ---------------------------------------------------------------------
@@ -59,7 +68,8 @@ create table empresas (
 create table categorias (
   id     bigint generated always as identity primary key,
   nome   text not null unique,
-  icone  text                                  -- nome do drawable ou URL
+  icone  text,                                 -- nome do drawable ou URL
+  nome_busca text generated always as (public.sem_acento(nome)) stored
 );
 
 create table produtos (
@@ -69,11 +79,13 @@ create table produtos (
   marca          text,
   medida         text,                         -- ex.: '1 kg', '2 L', '12 un'
   codigo_barras  text unique,                  -- EAN: evita produto duplicado
-  imagem_url     text
+  imagem_url     text,
+  nome_busca     text generated always as (public.sem_acento(nome)) stored
 );
 
 create index produtos_categoria_idx on produtos (categoria_id);
 create index produtos_nome_trgm_idx on produtos using gin (nome gin_trgm_ops);
+create index produtos_nome_busca_trgm_idx on produtos using gin (nome_busca gin_trgm_ops);
 
 -- ---------------------------------------------------------------------
 -- 4. PREÇOS — tabela de ligação produto x empresa (1 preço por par)
@@ -179,7 +191,8 @@ select
   p.imagem_url,
   pa.preco_final,
   pa.em_promocao,
-  pa.atualizado_em
+  pa.atualizado_em,
+  p.nome_busca
 from precos_atuais pa
 join produtos p on p.id = pa.produto_id;
 -- uso: select * from produtos_mercado
@@ -196,7 +209,8 @@ select
   pr.preco_promocional,
   round((1 - pr.preco_promocional / pr.preco) * 100)::int as desconto,
   pr.promocao_ate,
-  pr.atualizado_em
+  pr.atualizado_em,
+  p.imagem_url
 from precos pr
 join empresas e on e.id = pr.empresa_id
 join produtos p on p.id = pr.produto_id

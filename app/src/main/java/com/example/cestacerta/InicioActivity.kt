@@ -23,16 +23,8 @@ import kotlinx.coroutines.launch
 class InicioActivity : AppCompatActivity() {
     companion object {
         private const val LIMITE_MERCADOS = 10
-
-        // Ícone de cada categoria (pelo nome que está no banco).
-        // Categoria sem ícone próprio usa o ícone genérico de produto.
-        private val ICONES_CATEGORIA = mapOf(
-            "Higiene" to R.drawable.cat_higiene,
-            "Limpeza" to R.drawable.cat_limpeza,
-            "Hortifruti" to R.drawable.cat_hortifruti,
-            "Laticínios" to R.drawable.cat_frios,
-            "Mercearia" to R.drawable.cat_temperos
-        )
+        // Ícone de cada categoria: função iconeDaCategoria() (IconesCategoria.kt),
+        // a mesma usada pelas outras telas
     }
 
     private lateinit var listaCategorias: LinearLayout
@@ -131,7 +123,7 @@ class InicioActivity : AppCompatActivity() {
 
         card.findViewById<TextView>(R.id.tvNomeCategoria).text = categoria.nome
         card.findViewById<ImageView>(R.id.ivIconeCategoria)
-            .setImageResource(ICONES_CATEGORIA[categoria.nome] ?: R.drawable.ic_produto)
+            .setImageResource(iconeDaCategoria(categoria.nome))
 
         if (posicao == 0) tirarMargemDeCima(card)
 
@@ -186,7 +178,7 @@ class InicioActivity : AppCompatActivity() {
             abrir.putExtra(MercadoEspecificoActivity.EXTRA_ID, mercado.id)
             abrir.putExtra(MercadoEspecificoActivity.EXTRA_NOME, mercado.nome)
             abrir.putExtra(MercadoEspecificoActivity.EXTRA_ENDERECO, mercado.endereco)
-            abrir.putExtra(MercadoEspecificoActivity.EXTRA_LOGO, R.drawable.ic_localizacao)
+            abrir.putExtra(MercadoEspecificoActivity.EXTRA_LOGO, R.drawable.ic_pino_mercado)
             startActivity(abrir)
         }
         return card

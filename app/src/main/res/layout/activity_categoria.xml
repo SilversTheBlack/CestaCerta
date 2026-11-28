@@ -111,7 +111,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Acima do menor preço"
+                        android:text="@string/media_preco_label"
                         android:textColor="@color/black"
                         android:textSize="14sp"
                         android:textStyle="bold" />

@@ -46,6 +46,7 @@ class MercadoEspecificoActivity : AppCompatActivity() {
     private var logoMercado = 0
 
     private lateinit var tvNomeMercado: TextView
+    private lateinit var tvEnderecoMercado: TextView
     private lateinit var listaCategorias: LinearLayout
     private lateinit var tvStatusCategorias: TextView
     private lateinit var mapaLoja: MapView
@@ -65,10 +66,12 @@ class MercadoEspecificoActivity : AppCompatActivity() {
         idMercado = intent.getLongExtra(EXTRA_ID, -1L).takeIf { it > 0 }
         nomeMercado = intent.getStringExtra(EXTRA_NOME) ?: ""
         enderecoMercado = intent.getStringExtra(EXTRA_ENDERECO) ?: nomeMercado
-        logoMercado = intent.getIntExtra(EXTRA_LOGO, R.drawable.ic_localizacao)
+        logoMercado = intent.getIntExtra(EXTRA_LOGO, R.drawable.ic_pino_mercado)
 
         tvNomeMercado = findViewById(R.id.tvNomeMercado)
         tvNomeMercado.text = nomeMercado
+        tvEnderecoMercado = findViewById(R.id.tvEnderecoMercado)
+        tvEnderecoMercado.text = intent.getStringExtra(EXTRA_ENDERECO) ?: ""
         findViewById<ImageView>(R.id.ivLogoMercado).setImageResource(logoMercado)
 
         listaCategorias = findViewById(R.id.listaCategorias)
@@ -143,6 +146,7 @@ class MercadoEspecificoActivity : AppCompatActivity() {
             nomeMercado = mercado.nome
             enderecoMercado = mercado.endereco
             tvNomeMercado.text = mercado.nome
+            tvEnderecoMercado.text = mercado.endereco
             mostrarNoMapa(mercado.latitude, mercado.longitude)
 
             // PASSO 2: média de preço de cada categoria nesse mercado.

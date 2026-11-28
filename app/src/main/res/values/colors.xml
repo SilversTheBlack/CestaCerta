@@ -11,4 +11,6 @@
     <color name="cinza_avatar">#FFD9D9D9</color>
     <color name="laranja">#FFF5A623</color>
     <color name="verde_perfil">#FFA5D6A7</color>
+    <!-- Ícone da aba atual na barra inferior (mesmo tom que os layouts já usavam) -->
+    <color name="laranja_destaque">#FFF57C00</color>
 </resources>

@@ -13,15 +13,33 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.exception.PostgrestRestException
 import io.github.jan.supabase.postgrest.from
+import java.net.HttpURLConnection
+import java.net.URL
+import java.util.Locale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+
+// Resposta do ViaCEP (só os campos usados). Para CEP inexistente ele responde {"erro": true}.
+@Serializable
+private data class EnderecoViaCep(
+    val logradouro: String = "",
+    val bairro: String = "",
+    val localidade: String = "",
+    val erro: Boolean = false
+)
+
+// O ViaCEP manda outros campos (uf, ibge, ddd...) que não usamos
+private val jsonViaCep = Json { ignoreUnknownKeys = true }
 
 class CadastroMercadoActivity : AppCompatActivity() {
     private lateinit var etNomeEmpresa: EditText
@@ -35,6 +53,9 @@ class CadastroMercadoActivity : AppCompatActivity() {
     // Local escolhido no mapa (latitude, longitude). Se existir, é usado no lugar
     // de procurar as coordenadas pelo endereço digitado.
     private var localDoMapa: Pair<Double, Double>? = null
+
+    // Último CEP consultado no ViaCEP (evita buscar o mesmo CEP de novo)
+    private var ultimoCepBuscado = ""
 
     private val selecionarLocal =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { resultado ->
@@ -50,7 +71,12 @@ class CadastroMercadoActivity : AppCompatActivity() {
             dados.getStringExtra(SelecionarLocalActivity.RESULTADO_RUA)?.let { etRua.setText(it) }
             dados.getStringExtra(SelecionarLocalActivity.RESULTADO_BAIRRO)?.let { etBairro.setText(it) }
             dados.getStringExtra(SelecionarLocalActivity.RESULTADO_CIDADE)?.let { etCidade.setText(it) }
-            dados.getStringExtra(SelecionarLocalActivity.RESULTADO_CEP)?.let { etCep.setText(it) }
+            dados.getStringExtra(SelecionarLocalActivity.RESULTADO_CEP)?.let {
+                // Marca este CEP como já tratado, para a busca do ViaCEP não
+                // sobrescrever a rua (com número) que veio do mapa
+                ultimoCepBuscado = it.filter { c -> c.isDigit() }
+                etCep.setText(it)
+            }
             Toast.makeText(this, "Confira o endereço preenchido", Toast.LENGTH_SHORT).show()
         }
 
@@ -71,6 +97,15 @@ class CadastroMercadoActivity : AppCompatActivity() {
         etRua = findViewById(R.id.etRua)
         etBairro = findViewById(R.id.etBairro)
         etCidade = findViewById(R.id.etCidade)
+
+        // Com os 8 números do CEP digitados, preenche rua, bairro e cidade sozinho
+        etCep.doAfterTextChanged { texto ->
+            val cep = texto.toString().filter { it.isDigit() }
+            if (cep.length == 8 && cep != ultimoCepBuscado) {
+                ultimoCepBuscado = cep
+                lifecycleScope.launch { preencherPeloCep(cep) }
+            }
+        }
 
         tvSelecioneMapa = findViewById(R.id.tvSelecioneMapa)
         findViewById<LinearLayout>(R.id.cardMapa).setOnClickListener { abrirMapa() }
@@ -150,6 +185,40 @@ class CadastroMercadoActivity : AppCompatActivity() {
         }
     }
 
+    // Consulta o CEP no ViaCEP (serviço público e gratuito dos Correios)
+    // e preenche os campos. Se falhar, o vendedor só digita o endereço à mão.
+    private suspend fun preencherPeloCep(cep: String) {
+        val endereco = try {
+            withContext(Dispatchers.IO) {
+                val conexao = URL("https://viacep.com.br/ws/$cep/json/").openConnection() as HttpURLConnection
+                conexao.connectTimeout = 5000
+                conexao.readTimeout = 5000
+                try {
+                    val resposta = conexao.inputStream.bufferedReader().use { it.readText() }
+                    jsonViaCep.decodeFromString<EnderecoViaCep>(resposta)
+                } finally {
+                    conexao.disconnect()
+                }
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            return // sem internet ou serviço fora do ar: segue com o preenchimento manual
+        }
+
+        if (endereco.erro) {
+            etCep.error = "CEP não encontrado"
+            return
+        }
+        // A rua vem sem número: deixa o cursor no fim para o vendedor completar
+        if (endereco.logradouro.isNotBlank()) etRua.setText("${endereco.logradouro}, ")
+        if (endereco.bairro.isNotBlank()) etBairro.setText(endereco.bairro)
+        if (endereco.localidade.isNotBlank()) etCidade.setText(endereco.localidade)
+        etRua.requestFocus()
+        etRua.setSelection(etRua.text.length)
+        Toast.makeText(this, "Endereço preenchido. Complete com o número.", Toast.LENGTH_SHORT).show()
+    }
+
     private fun abrirMapa() {
         if (BuildConfig.MAPS_API_KEY.isBlank()) {
             Toast.makeText(this, "Mapa ainda não configurado", Toast.LENGTH_SHORT).show()
@@ -177,7 +246,7 @@ class CadastroMercadoActivity : AppCompatActivity() {
         try {
             withContext(Dispatchers.IO) {
                 if (!Geocoder.isPresent()) return@withContext null
-                Geocoder(this@CadastroMercadoActivity)
+                Geocoder(this@CadastroMercadoActivity, Locale("pt", "BR"))
                     .getFromLocationName(endereco, 1)
                     ?.firstOrNull()
             }

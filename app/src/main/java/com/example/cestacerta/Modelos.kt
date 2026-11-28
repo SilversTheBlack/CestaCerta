@@ -102,7 +102,11 @@ data class PromocaoAtiva(
     @SerialName("empresa_nome") val empresaNome: String,
     @SerialName("produto_id") val produtoId: Long,
     @SerialName("produto_nome") val produtoNome: String,
-    val desconto: Int
+    val desconto: Int,
+    val preco: Double,
+    @SerialName("preco_promocional") val precoPromocional: Double,
+    @SerialName("promocao_ate") val promocaoAte: String? = null,
+    @SerialName("imagem_url") val imagemUrl: String? = null
 )
 
 // Classes de escrita do pop-up de cadastro de produto.

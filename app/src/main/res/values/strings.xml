@@ -40,12 +40,12 @@
     <string name="rua_label">Rua*</string>
     <string name="bairro_label">Bairro*</string>
     <string name="cidade_label">Cidade*</string>
-    <string name="hint_nome_empresa">Priscila Atacadão</string>
-    <string name="hint_cnpj">91.880.929/0001-08</string>
-    <string name="hint_cep">04696-000</string>
-    <string name="hint_rua">Av. Eng. Eusébio Stevaux 823</string>
-    <string name="hint_bairro">Santo Amaro</string>
-    <string name="hint_cidade">São Paulo</string>
+    <string name="hint_nome_empresa">Ex.: Mercado do Bairro</string>
+    <string name="hint_cnpj">Ex.: 00.000.000/0000-00</string>
+    <string name="hint_cep">Ex.: 00000-000 (preenche o endereço)</string>
+    <string name="hint_rua">Ex.: Rua das Flores, 123</string>
+    <string name="hint_bairro">Ex.: Centro</string>
+    <string name="hint_cidade">Ex.: São Paulo</string>
     <string name="ou">OU</string>
     <string name="selecione_lugar_mapa">Selecione o lugar no mapa</string>
     <string name="desc_mapa">Mapa para selecionar a localização do mercado</string>
@@ -53,8 +53,8 @@
 
     <string name="nome_produto_label">Nome do Produto</string>
     <string name="preco_label">Preço</string>
-    <string name="hint_nome_produto">Detergente FC</string>
-    <string name="hint_preco">R$4,20</string>
+    <string name="hint_nome_produto">Ex.: Detergente Neutro 500ml</string>
+    <string name="hint_preco">Ex.: 4,20</string>
     <string name="insira_imagem_aqui">Insira a Imagem Aqui</string>
     <string name="salvar">Salvar</string>
     <string name="desc_logo_mercado">Logo do mercado</string>
@@ -96,15 +96,26 @@
     <string name="ja_cadastrados">Já cadastrados no app (toque para usar):</string>
     <string name="usando_produto_existente">✓ Usando um produto que já existe no app</string>
     <string name="preco_promocional_label">Preço promocional (opcional)</string>
-    <string name="hint_preco_promocional">R$3,50</string>
+    <string name="hint_preco_promocional">Ex.: 3,50 (deixe vazio se não tiver)</string>
     <string name="promocao_ate_label">Promoção válida até</string>
     <string name="sem_prazo">Sem prazo (toque para escolher)</string>
     <string name="remover_do_mercado">Remover deste mercado</string>
     <string name="trocar_imagem">Trocar imagem</string>
-    <string name="dica_editar_produto">Você é o dono deste mercado: toque e segure um produto para editar o preço.</string>
+    <string name="dica_editar_produto">Você é o dono deste mercado: toque no lápis de um produto para editar o preço.</string>
     <string name="meus_mercados">Mercados que cadastrei</string>
 
     <string name="arraste_mapa">Arraste o mapa até o pino ficar em cima do mercado</string>
     <string name="usar_este_local">Usar este local</string>
     <string name="local_selecionado">Local escolhido no mapa ✓ (toque para mudar)</string>
+
+    <string name="nome_marca">Cesta Certa</string>
+    <string name="titulo_cadastrar_produto">Cadastrar produto</string>
+    <string name="titulo_editar_produto">Editar produto</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="promocoes_titulo">Promoções de hoje</string>
+    <string name="selo_promocao">PROMOÇÃO</string>
+    <string name="desc_editar_preco">Editar preço</string>
+    <string name="desc_trocar_foto">Trocar foto de perfil</string>
+    <string name="mapa_complementar">Para o local ficar exato, marque também no mapa:</string>
+    <string name="sem_prazo_desativado">Preencha o preço promocional primeiro</string>
 </resources>
