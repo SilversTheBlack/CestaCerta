@@ -105,7 +105,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:gravity="center"
-                        android:text="Carregando categorias..."
+                        android:text="@string/carregando_categorias"
                         android:textColor="#666666"
                         android:textSize="13sp" />
 
@@ -211,7 +211,7 @@
             android:padding="18dp"
             android:scaleType="fitCenter"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Início"
+            android:contentDescription="@string/nav_inicio"
             android:src="@drawable/nav_inicio" />
 
         <View
@@ -227,7 +227,7 @@
             android:padding="18dp"
             android:scaleType="fitCenter"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Notificações"
+            android:contentDescription="@string/nav_notificacoes"
             android:src="@drawable/nav_notificacoes" />
 
         <View
@@ -243,7 +243,7 @@
             android:padding="18dp"
             android:scaleType="fitCenter"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Sobre nós"
+            android:contentDescription="@string/nav_sobre_nos"
             android:src="@drawable/nav_sobre" />
 
         <View
@@ -259,7 +259,7 @@
             android:padding="18dp"
             android:scaleType="fitCenter"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Perfil"
+            android:contentDescription="@string/nav_perfil"
             android:src="@drawable/nav_perfil" />
     </LinearLayout>
 

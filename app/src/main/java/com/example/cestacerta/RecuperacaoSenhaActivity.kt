@@ -73,7 +73,7 @@ class RecuperacaoSenhaActivity : AppCompatActivity() {
     private fun enviarCodigo(botao: MaterialButton) {
         val email = etEmail.text.toString().trim()
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            etEmail.error = "E-mail inválido"
+            etEmail.error = getString(R.string.erro_email_invalido)
             etEmail.requestFocus()
             return
         }
@@ -86,18 +86,18 @@ class RecuperacaoSenhaActivity : AppCompatActivity() {
                 grupoNovaSenha.visibility = View.VISIBLE
                 botao.setText(R.string.reenviar_codigo)
                 etCodigo.requestFocus()
-                mostrar("Se existir uma conta com $email, o código foi enviado. Confira também o spam.")
+                mostrar(getString(R.string.codigo_enviado, email))
             } catch (e: CancellationException) {
                 throw e
             } catch (e: AuthRestException) {
                 mostrar(
                     if (e.errorCode == AuthErrorCode.OverEmailSendRateLimit)
-                        "Muitos pedidos seguidos. Espere alguns minutos e tente de novo."
+                        getString(R.string.erro_muitos_pedidos)
                     else
-                        "Não foi possível enviar o código. Tente novamente."
+                        getString(R.string.erro_enviar_codigo)
                 )
             } catch (e: Exception) {
-                mostrar("Erro de conexão. Tente novamente.")
+                mostrar(getString(R.string.erro_conexao))
             } finally {
                 botao.isEnabled = true
             }
@@ -118,19 +118,19 @@ class RecuperacaoSenhaActivity : AppCompatActivity() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: AuthRestException) {
-                etCodigo.error = "Código inválido ou expirado"
+                etCodigo.error = getString(R.string.erro_codigo_invalido)
                 etCodigo.requestFocus()
                 botao.isEnabled = true
                 return@launch
             } catch (e: Exception) {
-                mostrar("Erro de conexão. Tente novamente.")
+                mostrar(getString(R.string.erro_conexao))
                 botao.isEnabled = true
                 return@launch
             }
 
             try {
                 supabase.auth.updateUser { password = novaSenha }
-                mostrar("Senha alterada! Você já está conectado.")
+                mostrar(getString(R.string.senha_alterada))
                 // O usuário fica logado: volta para o Início limpando as telas anteriores
                 val abrir = Intent(this@RecuperacaoSenhaActivity, InicioActivity::class.java)
                 abrir.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
@@ -139,13 +139,13 @@ class RecuperacaoSenhaActivity : AppCompatActivity() {
                 throw e
             } catch (e: AuthRestException) {
                 if (e.errorCode == AuthErrorCode.SamePassword) {
-                    etNovaSenha.error = "A nova senha precisa ser diferente da atual"
+                    etNovaSenha.error = getString(R.string.erro_senha_igual)
                     etNovaSenha.requestFocus()
                 } else {
-                    mostrar("Não foi possível alterar a senha. Tente novamente.")
+                    mostrar(getString(R.string.erro_alterar_senha))
                 }
             } catch (e: Exception) {
-                mostrar("Erro de conexão. Tente novamente.")
+                mostrar(getString(R.string.erro_conexao))
             } finally {
                 botao.isEnabled = true
             }
@@ -154,18 +154,18 @@ class RecuperacaoSenhaActivity : AppCompatActivity() {
 
     private fun validarNovaSenha(): Boolean {
         if (etCodigo.text.toString().isBlank()) {
-            etCodigo.error = "Informe o código recebido"
+            etCodigo.error = getString(R.string.erro_informe_codigo)
             etCodigo.requestFocus()
             return false
         }
         val senha = etNovaSenha.text.toString()
         if (!senhaForte(senha)) {
-            etNovaSenha.error = "A senha não atende aos requisitos"
+            etNovaSenha.error = getString(R.string.erro_senha_fraca)
             etNovaSenha.requestFocus()
             return false
         }
         if (etConfirmarSenha.text.toString() != senha) {
-            etConfirmarSenha.error = "As senhas não são iguais"
+            etConfirmarSenha.error = getString(R.string.erro_senhas_diferentes)
             etConfirmarSenha.requestFocus()
             return false
         }

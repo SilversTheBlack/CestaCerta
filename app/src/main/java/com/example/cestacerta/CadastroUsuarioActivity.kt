@@ -94,9 +94,9 @@ class CadastroUsuarioActivity : AppCompatActivity() {
                     }
                 }
                 val mensagem = if (supabase.auth.currentSessionOrNull() != null) {
-                    "Cadastro realizado!"
+                    getString(R.string.cadastro_realizado)
                 } else {
-                    "Cadastro realizado! Confirme seu e-mail para entrar."
+                    getString(R.string.cadastro_confirme_email)
                 }
                 Toast.makeText(this@CadastroUsuarioActivity, mensagem, Toast.LENGTH_LONG).show()
                 finish()
@@ -104,13 +104,13 @@ class CadastroUsuarioActivity : AppCompatActivity() {
                 throw e
             } catch (e: AuthRestException) {
                 val mensagem = if (e.errorCode == AuthErrorCode.UserAlreadyExists) {
-                    "Este e-mail já está cadastrado"
+                    getString(R.string.erro_email_existente)
                 } else {
-                    "Não foi possível cadastrar. Tente novamente."
+                    getString(R.string.erro_cadastrar_usuario)
                 }
                 Toast.makeText(this@CadastroUsuarioActivity, mensagem, Toast.LENGTH_SHORT).show()
             } catch (e: Exception) {
-                Toast.makeText(this@CadastroUsuarioActivity, "Erro de conexão. Tente novamente.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@CadastroUsuarioActivity, getString(R.string.erro_conexao), Toast.LENGTH_SHORT).show()
             } finally {
                 botao.isEnabled = true
             }
@@ -123,22 +123,22 @@ class CadastroUsuarioActivity : AppCompatActivity() {
         val senha = etSenha.text.toString()
 
         if (nome.isEmpty()) {
-            etNome.error = "Informe seu nome"
+            etNome.error = getString(R.string.erro_informe_nome)
             etNome.requestFocus()
             return false
         }
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            etEmail.error = "E-mail inválido"
+            etEmail.error = getString(R.string.erro_email_invalido)
             etEmail.requestFocus()
             return false
         }
         if (!senhaForte(senha)) {
-            etSenha.error = "A senha não atende aos requisitos"
+            etSenha.error = getString(R.string.erro_senha_fraca)
             etSenha.requestFocus()
             return false
         }
         if (spPerfil.selectedItemPosition == 0) {
-            Toast.makeText(this, "Selecione seu tipo de perfil", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.erro_selecione_perfil), Toast.LENGTH_SHORT).show()
             return false
         }
         return true

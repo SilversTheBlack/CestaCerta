@@ -33,14 +33,14 @@
                 <ImageView
                     android:layout_width="72dp"
                     android:layout_height="72dp"
-                    android:contentDescription="Logo do Cesta Certa"
+                    android:contentDescription="@string/desc_logo"
                     android:src="@drawable/logo" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
-                    android:text="Cesta Certa"
+                    android:text="@string/nome_marca"
                     android:textColor="@color/verde"
                     android:textSize="24sp"
                     android:textStyle="bold" />
@@ -56,7 +56,7 @@
                 android:background="@drawable/bg_caixa_borda"
                 android:drawableStart="@drawable/ic_busca"
                 android:drawablePadding="10dp"
-                android:hint="Pesquise pelo nome do produto"
+                android:hint="@string/hint_busca_produto"
                 android:imeOptions="actionSearch"
                 android:inputType="text"
                 android:paddingStart="10dp"
@@ -76,7 +76,7 @@
                 android:background="@drawable/bg_chip_categoria"
                 android:elevation="4dp"
                 android:gravity="center"
-                android:text="Higiene"
+                android:text="@string/cat_higiene"
                 android:textColor="@color/black"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -103,7 +103,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Supermercado"
+                        android:text="@string/supermercado_label"
                         android:textColor="@color/black"
                         android:textSize="14sp"
                         android:textStyle="bold" />
@@ -123,7 +123,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:gravity="center"
-                    android:text="Carregando mercados..."
+                    android:text="@string/carregando_mercados"
                     android:textColor="#666666"
                     android:textSize="13sp" />
 
@@ -154,7 +154,7 @@
             android:padding="18dp"
             android:scaleType="fitCenter"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Início"
+            android:contentDescription="@string/nav_inicio"
             android:src="@drawable/nav_inicio"
             app:tint="?attr/colorPrimary" />
 
@@ -171,7 +171,7 @@
             android:padding="18dp"
             android:scaleType="fitCenter"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Notificações"
+            android:contentDescription="@string/nav_notificacoes"
             android:src="@drawable/nav_notificacoes" />
 
         <View
@@ -187,7 +187,7 @@
             android:padding="18dp"
             android:scaleType="fitCenter"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Sobre nós"
+            android:contentDescription="@string/nav_sobre_nos"
             android:src="@drawable/nav_sobre" />
 
         <View
@@ -203,7 +203,7 @@
             android:padding="18dp"
             android:scaleType="fitCenter"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Perfil"
+            android:contentDescription="@string/nav_perfil"
             android:src="@drawable/nav_perfil" />
     </LinearLayout>
 

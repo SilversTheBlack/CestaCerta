@@ -86,7 +86,7 @@ class ProdutoEspecificoActivity : AppCompatActivity() {
     private suspend fun carregarProduto(idProduto: Long?, texto: String) {
         listaMercados.removeAllViews()
         cabecalhoMercados.visibility = View.VISIBLE
-        mostrarStatus("Carregando...")
+        mostrarStatus(getString(R.string.carregando))
         try {
             // PASSO 1: descobrir qual produto mostrar
             if (idProduto != null) {
@@ -94,7 +94,7 @@ class ProdutoEspecificoActivity : AppCompatActivity() {
                     .firstOrNull()
                 if (produto == null) {
                     tvProduto.text = texto
-                    mostrarStatus("Produto não encontrado.")
+                    mostrarStatus(getString(R.string.erro_produto_nao_encontrado))
                 } else {
                     mostrarMercados(produto)
                 }
@@ -102,7 +102,7 @@ class ProdutoEspecificoActivity : AppCompatActivity() {
             }
 
             if (texto.isEmpty()) {
-                mostrarStatus("Pesquise um produto.")
+                mostrarStatus(getString(R.string.pesquise_produto))
                 return
             }
 
@@ -118,7 +118,7 @@ class ProdutoEspecificoActivity : AppCompatActivity() {
             when (resultados.size) {
                 0 -> {
                     tvProduto.text = texto
-                    mostrarStatus("Nenhum produto encontrado para \"$texto\".")
+                    mostrarStatus(getString(R.string.nenhum_produto_para, texto))
                 }
                 1 -> mostrarMercados(resultados[0])
                 else -> mostrarResultados(texto, resultados)
@@ -158,14 +158,14 @@ class ProdutoEspecificoActivity : AppCompatActivity() {
     // Lista de produtos encontrados: tocar em um abre a tela dele
     // (numa tela nova, para o "voltar" retornar a esta lista)
     private fun mostrarResultados(texto: String, resultados: List<ProdutoBuscado>) {
-        tvProduto.text = "Resultados para \"$texto\""
+        tvProduto.text = getString(R.string.resultados_para, texto)
         cabecalhoMercados.visibility = View.GONE
 
         resultados.forEachIndexed { posicao, produto ->
             val cartao = layoutInflater.inflate(R.layout.item_produto, listaMercados, false)
             cartao.findViewById<ImageView>(R.id.ivProduto).mostrarFotoProduto(produto.imagemUrl)
             cartao.findViewById<TextView>(R.id.tvNomeProduto).text = nomeComMedida(produto.nome, produto.medida)
-            cartao.findViewById<TextView>(R.id.tvPreco).text = "Ver preços"
+            cartao.findViewById<TextView>(R.id.tvPreco).text = getString(R.string.ver_precos)
             if (posicao == 0) {
                 (cartao.layoutParams as ViewGroup.MarginLayoutParams).topMargin = 0
             }
@@ -179,7 +179,7 @@ class ProdutoEspecificoActivity : AppCompatActivity() {
         }
 
         if (resultados.size == LIMITE_RESULTADOS) {
-            mostrarStatus("Mostrando os $LIMITE_RESULTADOS primeiros. Pesquise algo mais específico para refinar.")
+            mostrarStatus(getString(R.string.mostrando_primeiros, LIMITE_RESULTADOS))
         } else {
             tvStatusMercados.visibility = View.GONE
         }
@@ -204,7 +204,7 @@ class ProdutoEspecificoActivity : AppCompatActivity() {
             listaMercados.addView(criarCardMercado(item, posicao))
         }
         if (ranking.isEmpty()) {
-            mostrarStatus("Nenhum mercado tem preço para esse produto ainda.")
+            mostrarStatus(getString(R.string.produto_sem_precos))
         } else {
             tvStatusMercados.visibility = View.GONE
         }
@@ -249,7 +249,7 @@ class ProdutoEspecificoActivity : AppCompatActivity() {
 
     // Mostra a mensagem de erro; ao tocar nela, tenta carregar de novo
     private fun mostrarErro(idProduto: Long?, texto: String) {
-        tvStatusMercados.text = "Não foi possível carregar. Toque para tentar de novo."
+        tvStatusMercados.text = getString(R.string.erro_carregar_tentar)
         tvStatusMercados.visibility = View.VISIBLE
         tvStatusMercados.setOnClickListener { iniciarBusca(idProduto, texto) }
     }

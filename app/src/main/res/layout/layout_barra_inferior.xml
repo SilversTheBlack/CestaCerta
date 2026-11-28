@@ -13,7 +13,7 @@
         android:layout_height="match_parent"
         android:layout_weight="1"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Início"
+        android:contentDescription="@string/nav_inicio"
         android:padding="18dp"
         android:scaleType="fitCenter"
         android:src="@drawable/nav_inicio" />
@@ -29,7 +29,7 @@
         android:layout_height="match_parent"
         android:layout_weight="1"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Notificações"
+        android:contentDescription="@string/nav_notificacoes"
         android:padding="18dp"
         android:scaleType="fitCenter"
         android:src="@drawable/nav_notificacoes" />
@@ -45,7 +45,7 @@
         android:layout_height="match_parent"
         android:layout_weight="1"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Sobre nós"
+        android:contentDescription="@string/nav_sobre_nos"
         android:padding="18dp"
         android:scaleType="fitCenter"
         android:src="@drawable/nav_sobre" />
@@ -61,7 +61,7 @@
         android:layout_height="match_parent"
         android:layout_weight="1"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Perfil"
+        android:contentDescription="@string/nav_perfil"
         android:padding="18dp"
         android:scaleType="fitCenter"
         android:src="@drawable/nav_perfil" />

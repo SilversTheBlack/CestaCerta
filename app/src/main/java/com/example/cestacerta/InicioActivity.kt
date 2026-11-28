@@ -91,7 +91,7 @@ class InicioActivity : AppCompatActivity() {
     // CATEGORIAS
     // ---------------------------------------------------------------
     private suspend fun carregarCategorias() {
-        mostrarStatus(tvStatusCategorias, "Carregando categorias...")
+        mostrarStatus(tvStatusCategorias, getString(R.string.carregando_categorias))
         try {
             // SQL equivalente: select id, nome, icone from categorias order by nome
             val categorias = supabase.from("categorias")
@@ -106,7 +106,7 @@ class InicioActivity : AppCompatActivity() {
                 listaCategorias.addView(criarCardCategoria(categoria, posicao))
             }
             if (categorias.isEmpty()) {
-                mostrarStatus(tvStatusCategorias, "Nenhuma categoria cadastrada.")
+                mostrarStatus(tvStatusCategorias, getString(R.string.nenhuma_categoria))
             } else {
                 tvStatusCategorias.visibility = View.GONE
             }
@@ -139,7 +139,7 @@ class InicioActivity : AppCompatActivity() {
     // MERCADOS
     // ---------------------------------------------------------------
     private suspend fun carregarMercados() {
-        mostrarStatus(tvStatusMercados, "Carregando mercados...")
+        mostrarStatus(tvStatusMercados, getString(R.string.carregando_mercados))
         try {
             // SQL equivalente: select id, nome, endereco from empresas order by nome limit 10
             val mercados = supabase.from("empresas")
@@ -154,7 +154,7 @@ class InicioActivity : AppCompatActivity() {
                 listaMercados.addView(criarCardMercado(mercado, posicao))
             }
             if (mercados.isEmpty()) {
-                mostrarStatus(tvStatusMercados, "Nenhum mercado cadastrado.")
+                mostrarStatus(tvStatusMercados, getString(R.string.nenhum_mercado))
             } else {
                 tvStatusMercados.visibility = View.GONE
             }
@@ -201,7 +201,7 @@ class InicioActivity : AppCompatActivity() {
 
     // Mostra a mensagem de erro; ao tocar nela, tenta carregar de novo
     private fun mostrarErro(status: TextView, tentarDeNovo: suspend () -> Unit) {
-        status.text = "Não foi possível carregar. Toque para tentar de novo."
+        status.text = getString(R.string.erro_carregar_tentar)
         status.visibility = View.VISIBLE
         status.setOnClickListener {
             lifecycleScope.launch { tentarDeNovo() }

@@ -121,7 +121,7 @@ class MercadoEspecificoActivity : AppCompatActivity() {
     }
 
     private suspend fun carregarMercado() {
-        mostrarStatus("Carregando categorias...")
+        mostrarStatus(getString(R.string.carregando_categorias))
         try {
             // PASSO 1: buscar os dados do mercado (e quem é o dono).
             // Pelo id quando a tela anterior mandou; senão, pelo nome.
@@ -138,7 +138,7 @@ class MercadoEspecificoActivity : AppCompatActivity() {
                 .decodeSingleOrNull<MercadoComDono>()
 
             if (mercado == null) {
-                mostrarStatus("Mercado não encontrado.")
+                mostrarStatus(getString(R.string.erro_mercado_nao_encontrado))
                 return
             }
 
@@ -183,7 +183,7 @@ class MercadoEspecificoActivity : AppCompatActivity() {
                 listaCategorias.addView(criarItemCategoria(nome, media, posicao))
             }
             if (linhas.isEmpty()) {
-                mostrarStatus("Esse mercado ainda não tem preços cadastrados.")
+                mostrarStatus(getString(R.string.mercado_sem_precos))
             } else {
                 tvStatusCategorias.visibility = View.GONE
             }
@@ -202,7 +202,7 @@ class MercadoEspecificoActivity : AppCompatActivity() {
             .setImageResource(iconeDaCategoria(categoriaNome))
         linha.findViewById<TextView>(R.id.tvNomeCategoria).text = categoriaNome
         linha.findViewById<TextView>(R.id.tvMediaPreco).text =
-            if (media != null) formatoReal.format(media) else "Sem produtos"
+            if (media != null) formatoReal.format(media) else getString(R.string.sem_produtos)
 
         // No design original o 1º item fica a 12dp do cabeçalho (o molde usa 20dp entre itens)
         if (posicao == 0) {
@@ -229,7 +229,7 @@ class MercadoEspecificoActivity : AppCompatActivity() {
 
     // Mostra a mensagem de erro; ao tocar nela, tenta carregar de novo
     private fun mostrarErro() {
-        tvStatusCategorias.text = "Não foi possível carregar. Toque para tentar de novo."
+        tvStatusCategorias.text = getString(R.string.erro_carregar_tentar)
         tvStatusCategorias.visibility = View.VISIBLE
         tvStatusCategorias.setOnClickListener {
             lifecycleScope.launch { carregarMercado() }
@@ -241,7 +241,7 @@ class MercadoEspecificoActivity : AppCompatActivity() {
         try {
             startActivity(Intent(Intent.ACTION_VIEW, uri))
         } catch (e: ActivityNotFoundException) {
-            Toast.makeText(this, "Nenhum app de mapas encontrado", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.erro_sem_app_mapas), Toast.LENGTH_SHORT).show()
         }
     }
 }

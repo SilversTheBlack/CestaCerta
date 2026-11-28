@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English translation. Used automatically when the phone language is English. -->
+<resources>
+    <string name="app_name">CestaCerta</string>
+    <string name="nome_marca">Cesta Certa</string>
+    <string name="login_label">Login</string>
+    <string name="senha_label">Password</string>
+    <string name="hint_email">Enter your e-mail</string>
+    <string name="hint_senha">Enter your password</string>
+    <string name="esqueci_senha">Forgot my password</string>
+    <string name="fazer_login">Log in</string>
+    <string name="entrar_com">Sign in with:</string>
+    <string name="sem_conta">Don\'t have an account? Sign up!</string>
+    <string name="desc_logo">Cesta Certa logo</string>
+    <string name="desc_google">Sign in with Google</string>
+    <string name="desc_apple">Sign in with Apple</string>
+    <string name="desc_facebook">Sign in with Facebook</string>
+    <string name="desc_social_apps">Social login icons</string>
+    <string name="nome_label">Name</string>
+    <string name="email_label">E-mail</string>
+    <string name="hint_nome">John Smith</string>
+    <string name="hint_email_cadastro">johnsmith@gmail.com</string>
+    <string name="hint_senha_cadastro">*********</string>
+    <string name="insira_imagem">Add image</string>
+    <string name="perfil_label">Account type</string>
+    <string name="acessar">Sign up</string>
+    <string name="desc_foto_perfil">Profile picture</string>
+
+    <string name="requisitos_senha">• At least 8 characters;\n• At least 2 numbers;\n• At least one special character;\n• At least one uppercase letter;\n• At least one lowercase letter.</string>
+    <string name="exemplo_senha">Example of a strong password: Hpet1Tion4#</string>
+
+    <string-array name="perfis">
+        <item>Select your account type</item>
+        <item>Customer</item>
+        <item>Seller</item>
+    </string-array>
+
+    <string name="cadastrar_novo_mercado">Register new store</string>
+    <string name="nome_empresa_label">Company name*</string>
+    <string name="cnpj_label">CNPJ (optional)</string>
+    <string name="endereco_empresa_label">Company address*</string>
+    <string name="cep_label">ZIP code (CEP)</string>
+    <string name="rua_label">Street*</string>
+    <string name="bairro_label">Neighborhood*</string>
+    <string name="cidade_label">City*</string>
+    <string name="hint_nome_empresa">E.g.: Corner Market</string>
+    <string name="hint_cnpj">E.g.: 00.000.000/0000-00</string>
+    <string name="hint_cep">E.g.: 00000-000 (fills in the address)</string>
+    <string name="hint_rua">E.g.: Rua das Flores, 123</string>
+    <string name="hint_bairro">E.g.: Centro</string>
+    <string name="hint_cidade">E.g.: São Paulo</string>
+    <string name="ou">OR</string>
+    <string name="selecione_lugar_mapa">Pick the place on the map</string>
+    <string name="desc_mapa">Map to pick the store location</string>
+    <string name="cadastrar">Register</string>
+
+    <string name="nome_produto_label">Product name</string>
+    <string name="preco_label">Price</string>
+    <string name="hint_nome_produto">E.g.: Neutral Dish Soap 500ml</string>
+    <string name="hint_preco">E.g.: 4,20</string>
+    <string name="insira_imagem_aqui">Add the image here</string>
+    <string name="salvar">Save</string>
+    <string name="desc_logo_mercado">Store logo</string>
+
+    <string name="categoria_label">Category</string>
+    <string name="media_preco_label">Average price</string>
+    <string name="cat_higiene">Hygiene</string>
+    <string name="cat_limpeza">Cleaning</string>
+    <string name="cat_hortifruti">Produce</string>
+    <string name="onde_encontrar_loja">Where can I find the store?</string>
+    <string name="como_chegar">Get directions</string>
+    <string name="desc_mapa_loja">Map with the store location</string>
+
+    <string name="recupere_login">Recover your login</string>
+    <string name="insira_email_recuperacao">Enter your e-mail to recover your account</string>
+    <string name="enviar_codigo">Send code</string>
+    <string name="voltar_inicio">Back to start</string>
+
+    <string name="minha_conta">My account</string>
+    <string name="tipo_perfil_label">Account type:</string>
+    <string name="sair_da_conta">Log out</string>
+    <string name="redefinir_senha">Want to reset your password? <b><u>Click here</u></b></string>
+
+    <string name="produto_label">Product</string>
+    <string name="cadastrar_produto">Add Product</string>
+    <string name="preco_atualizado">Price updated 2 hours ago</string>
+    <string name="nenhum_produto">No products found</string>
+    <string name="supermercado_label">Supermarket</string>
+    <string name="hint_busca_produto">Search by product name</string>
+
+    <string name="cadastrar_meu_mercado">Register my store</string>
+    <string name="codigo_recuperacao_label">Code received by e-mail</string>
+    <string name="hint_codigo">123456</string>
+    <string name="nova_senha_label">New password</string>
+    <string name="confirmar_senha_label">Confirm the new password</string>
+    <string name="salvar_nova_senha">Save new password</string>
+    <string name="reenviar_codigo">Resend code</string>
+
+    <string name="ja_cadastrados">Already in the app (tap to use):</string>
+    <string name="usando_produto_existente">✓ Using a product that already exists in the app</string>
+    <string name="preco_promocional_label">Sale price (optional)</string>
+    <string name="hint_preco_promocional">E.g.: 3,50 (leave empty if none)</string>
+    <string name="promocao_ate_label">Sale valid until</string>
+    <string name="sem_prazo">No end date (tap to choose)</string>
+    <string name="remover_do_mercado">Remove from this store</string>
+    <string name="trocar_imagem">Change image</string>
+    <string name="dica_editar_produto">You own this store: tap the pencil on a product to edit its price.</string>
+    <string name="meus_mercados">Stores I registered</string>
+
+    <string name="arraste_mapa">Drag the map until the pin is over the store</string>
+    <string name="usar_este_local">Use this location</string>
+    <string name="local_selecionado">Location picked on the map ✓ (tap to change)</string>
+
+    <string name="titulo_cadastrar_produto">Add product</string>
+    <string name="titulo_editar_produto">Edit product</string>
+    <string name="cancelar">Cancel</string>
+    <string name="promocoes_titulo">Today\'s deals</string>
+    <string name="selo_promocao">SALE</string>
+    <string name="desc_editar_preco">Edit price</string>
+    <string name="desc_trocar_foto">Change profile picture</string>
+    <string name="mapa_complementar">For an exact location, also mark it on the map:</string>
+    <string name="sem_prazo_desativado">Fill in the sale price first</string>
+
+    <!-- Bottom bar and header -->
+    <string name="nav_inicio">Home</string>
+    <string name="nav_notificacoes">Notifications</string>
+    <string name="nav_sobre_nos">About us</string>
+    <string name="nav_perfil">Profile</string>
+    <string name="desc_foto_produto">Product photo</string>
+
+    <!-- Common -->
+    <string name="carregando">Loading...</string>
+    <string name="carregando_categorias">Loading categories...</string>
+    <string name="carregando_mercados">Loading stores...</string>
+    <string name="carregando_produtos">Loading products...</string>
+    <string name="carregando_promocoes">Loading deals...</string>
+    <string name="erro_carregar_tentar">Couldn\'t load. Tap to try again.</string>
+    <string name="erro_conexao">Connection error. Please try again.</string>
+    <string name="erro_exige_login">Log in to your account to do this</string>
+    <string name="erro_email_invalido">Invalid e-mail</string>
+    <string name="erro_senha_fraca">The password doesn\'t meet the requirements</string>
+    <string name="erro_mercado_nao_encontrado">Store not found.</string>
+    <string name="ver_precos">See prices</string>
+    <string name="remover">Remove</string>
+
+    <!-- Home / Search -->
+    <string name="hint_busca_inicio">Search for a product, category or store</string>
+    <string name="hint_busca_geral">Search for a category, product or store</string>
+    <string name="categorias_titulo">Categories</string>
+    <string name="mercados_titulo">Stores</string>
+    <string name="produtos_titulo">Products</string>
+    <string name="buscando">Searching...</string>
+    <string name="busca_vazia">Search for a category, product or store.</string>
+    <string name="busca_nada_encontrado">Nothing found for \"%1$s\".</string>
+    <string name="erro_buscar">Couldn\'t search. Tap to try again.</string>
+    <string name="nenhuma_categoria">No categories yet.</string>
+    <string name="nenhum_mercado">No stores yet.</string>
+
+    <!-- Category -->
+    <string name="erro_categoria_nao_encontrada">Category \"%1$s\" not found.</string>
+    <string name="categoria_sem_precos">No store has prices in this category yet.</string>
+
+    <!-- About us -->
+    <string name="sobre_nos_titulo">About Us</string>
+    <string name="sobre_nos_p1">We are a team made up of Gabriel Lopes, Gabriel Silva and Larissa Caetano, three people passionate about technology, learning and turning ideas into solutions that can make a difference in everyday life.</string>
+    <string name="sobre_nos_p2">We believe every project is a chance to learn something new, face challenges and grow together. That\'s why we combine our knowledge, creativity and drive to build better and better experiences.</string>
+    <string name="sobre_nos_p3">This app was born from a simple idea with a special purpose: to create a useful, practical solution designed to make people\'s lives easier.\nWe are always looking to learn, improve and turn every challenge into a new opportunity to grow.\nWe are three people, one team and many ideas to bring to life.</string>
+
+    <!-- Login -->
+    <string name="erro_credenciais">Incorrect e-mail or password</string>
+    <string name="erro_email_nao_confirmado">Confirm your e-mail before logging in</string>
+    <string name="erro_entrar">Couldn\'t log in. Please try again.</string>
+    <string name="erro_informe_senha">Enter your password</string>
+    <string name="erro_google_nao_configurado">Google sign-in is not set up yet</string>
+    <string name="erro_google">Couldn\'t sign in with Google.</string>
+    <string name="erro_google_sem_conta">No Google account found on this device.</string>
+    <string name="erro_google_recusado">The server rejected the Google sign-in.</string>
+
+    <!-- Sign up -->
+    <string name="cadastro_realizado">Account created!</string>
+    <string name="cadastro_confirme_email">Account created! Confirm your e-mail to log in.</string>
+    <string name="erro_email_existente">This e-mail is already registered</string>
+    <string name="erro_cadastrar_usuario">Couldn\'t sign up. Please try again.</string>
+    <string name="erro_informe_nome">Enter your name</string>
+    <string name="erro_selecione_perfil">Select your account type</string>
+
+    <!-- Password recovery -->
+    <string name="codigo_enviado">If an account exists for %1$s, the code has been sent. Check your spam folder too.</string>
+    <string name="erro_muitos_pedidos">Too many requests in a row. Wait a few minutes and try again.</string>
+    <string name="erro_enviar_codigo">Couldn\'t send the code. Please try again.</string>
+    <string name="erro_codigo_invalido">Invalid or expired code</string>
+    <string name="senha_alterada">Password changed! You are now logged in.</string>
+    <string name="erro_senha_igual">The new password must be different from the current one</string>
+    <string name="erro_alterar_senha">Couldn\'t change the password. Please try again.</string>
+    <string name="erro_informe_codigo">Enter the code you received</string>
+    <string name="erro_senhas_diferentes">The passwords don\'t match</string>
+
+    <!-- Profile -->
+    <string name="perfil_cliente">Customer</string>
+    <string name="perfil_vendedor">Seller</string>
+    <string name="erro_carregar_perfil">Couldn\'t load your profile.</string>
+    <string name="foto_atualizada">Photo updated!</string>
+    <string name="erro_salvar_foto">Couldn\'t save the photo.</string>
+    <string name="erro_sair">Couldn\'t log out. Please try again.</string>
+
+    <!-- Store registration / Pick location -->
+    <string name="confira_endereco">Check the address you entered</string>
+    <string name="erro_login_cadastrar_mercado">Log in to your account to register a store</string>
+    <string name="erro_conta_vendedor_mercado">Log in with a seller account to register a store</string>
+    <string name="erro_endereco_nao_encontrado">Address not found. Check the details or pick the place on the map.</string>
+    <string name="mercado_cadastrado">Store registered!</string>
+    <string name="erro_cnpj_existente">This CNPJ is already registered</string>
+    <string name="erro_apenas_vendedor_mercado">Only seller accounts can register stores</string>
+    <string name="erro_cadastrar_mercado">Couldn\'t register the store. Please try again.</string>
+    <string name="erro_cep_nao_encontrado">ZIP code not found</string>
+    <string name="endereco_preenchido">Address filled in. Add the number.</string>
+    <string name="erro_mapa_nao_configurado">Map is not set up yet</string>
+    <string name="erro_informe_nome_empresa">Enter the company name</string>
+    <string name="erro_informe_rua">Enter the street</string>
+    <string name="erro_informe_bairro">Enter the neighborhood</string>
+    <string name="erro_informe_cidade">Enter the city</string>
+    <string name="erro_cnpj_tamanho">CNPJ must have 14 digits</string>
+    <string name="erro_cep_tamanho">ZIP code must have 8 digits</string>
+    <string name="procurando_endereco">Looking up address...</string>
+    <string name="endereco_nao_identificado">Address not identified — you can fill in the fields later.</string>
+
+    <!-- Store details -->
+    <string name="mercado_sem_precos">This store has no prices yet.</string>
+    <string name="sem_produtos">No products</string>
+    <string name="erro_sem_app_mapas">No maps app found</string>
+
+    <!-- Notifications -->
+    <string name="sem_promocoes">No deals right now.</string>
+    <string name="promo_desconto_em">-%1$s%% off %2$s</string>
+    <string name="promo_ate">" · until %1$s"</string>
+    <string name="promo_precos">"%1$s  (was %2$s)%3$s"</string>
+
+    <!-- Product details -->
+    <string name="erro_produto_nao_encontrado">Product not found.</string>
+    <string name="pesquise_produto">Search for a product.</string>
+    <string name="nenhum_produto_para">No products found for \"%1$s\".</string>
+    <string name="resultados_para">Results for \"%1$s\"</string>
+    <string name="mostrando_primeiros">Showing the first %1$d. Try a more specific search to narrow it down.</string>
+    <string name="produto_sem_precos">No store has a price for this product yet.</string>
+
+    <!-- Store products -->
+    <string name="pesquise_em">Search in %1$s</string>
+    <string name="preco_atualizado_agora">Price updated just now</string>
+    <string name="preco_atualizado_minutos">Price updated %1$d min ago</string>
+    <plurals name="preco_atualizado_horas">
+        <item quantity="one">Price updated %1$d hour ago</item>
+        <item quantity="other">Price updated %1$d hours ago</item>
+    </plurals>
+    <plurals name="preco_atualizado_dias">
+        <item quantity="one">Price updated %1$d day ago</item>
+        <item quantity="other">Price updated %1$d days ago</item>
+    </plurals>
+    <string name="erro_verificar_mercado">Couldn\'t check the store. Please try again.</string>
+    <string name="abra_categoria_para_cadastrar">Open one of the store\'s categories to add products</string>
+    <string name="erro_so_dono">Only the seller who owns this store can add products</string>
+    <string name="botao_sem_prazo">No end date</string>
+    <string name="erro_carregar_preco">Couldn\'t load the price.</string>
+    <string name="confirmar_remover">Remove \"%1$s\" from this store? The product stays in other stores.</string>
+    <string name="produto_removido">Product removed.</string>
+    <string name="erro_remover">Couldn\'t remove. Please try again.</string>
+    <string name="erro_informe_nome_produto">Enter the product name</string>
+    <string name="erro_preco_invalido">Invalid price</string>
+    <string name="erro_promocao_maior">The sale price must be lower than the regular price</string>
+    <string name="produto_cadastrado">Product added!</string>
+    <string name="preco_atualizado_ok">Price updated!</string>
+    <string name="erro_produto_ja_no_mercado">This product is already sold in this store. Tap and hold it in the list to edit the price.</string>
+    <string name="erro_salvar">Couldn\'t save. Please try again.</string>
+</resources>

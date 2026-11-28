@@ -118,4 +118,158 @@
     <string name="desc_trocar_foto">Trocar foto de perfil</string>
     <string name="mapa_complementar">Para o local ficar exato, marque também no mapa:</string>
     <string name="sem_prazo_desativado">Preencha o preço promocional primeiro</string>
+
+    <!-- ===== Textos que estavam fixos nos layouts/código (tradução em values-en) ===== -->
+
+    <!-- Barra inferior e cabeçalho -->
+    <string name="nav_inicio">Início</string>
+    <string name="nav_notificacoes">Notificações</string>
+    <string name="nav_sobre_nos">Sobre nós</string>
+    <string name="nav_perfil">Perfil</string>
+    <string name="desc_foto_produto">Foto do produto</string>
+    <string name="hello_world" translatable="false">Hello World!</string>
+    <string name="senha_oculta" translatable="false">***********</string>
+
+    <!-- Comuns -->
+    <string name="carregando">Carregando...</string>
+    <string name="carregando_categorias">Carregando categorias...</string>
+    <string name="carregando_mercados">Carregando mercados...</string>
+    <string name="carregando_produtos">Carregando produtos...</string>
+    <string name="carregando_promocoes">Carregando promoções...</string>
+    <string name="erro_carregar_tentar">Não foi possível carregar. Toque para tentar de novo.</string>
+    <string name="erro_conexao">Erro de conexão. Tente novamente.</string>
+    <string name="erro_exige_login">Entre na sua conta para fazer isso</string>
+    <string name="erro_email_invalido">E-mail inválido</string>
+    <string name="erro_senha_fraca">A senha não atende aos requisitos</string>
+    <string name="erro_mercado_nao_encontrado">Mercado não encontrado.</string>
+    <string name="ver_precos">Ver preços</string>
+    <string name="remover">Remover</string>
+
+    <!-- Início / Busca -->
+    <string name="hint_busca_inicio">Pesquise por Produto, categoria ou Mercado</string>
+    <string name="hint_busca_geral">Pesquise categoria, produto ou mercado</string>
+    <string name="categorias_titulo">Categorias</string>
+    <string name="mercados_titulo">Mercados</string>
+    <string name="produtos_titulo">Produtos</string>
+    <string name="buscando">Buscando...</string>
+    <string name="busca_vazia">Pesquise uma categoria, produto ou mercado.</string>
+    <string name="busca_nada_encontrado">Nada encontrado para \"%1$s\".</string>
+    <string name="erro_buscar">Não foi possível buscar. Toque para tentar de novo.</string>
+    <string name="nenhuma_categoria">Nenhuma categoria cadastrada.</string>
+    <string name="nenhum_mercado">Nenhum mercado cadastrado.</string>
+
+    <!-- Categoria -->
+    <string name="erro_categoria_nao_encontrada">Categoria \"%1$s\" não encontrada.</string>
+    <string name="categoria_sem_precos">Nenhum mercado tem preços nessa categoria ainda.</string>
+
+    <!-- Sobre Nós -->
+    <string name="sobre_nos_titulo">Sobre Nós</string>
+    <string name="sobre_nos_p1">Somos um time formado por Gabriel Lopes, Gabriel Silva e Larissa Caetano, três pessoas apaixonadas por tecnologia, aprendizado e por transformar ideias em soluções que possam fazer a diferença no dia a dia.</string>
+    <string name="sobre_nos_p2">Acreditamos que cada projeto é uma oportunidade de aprender algo novo, enfrentar desafios e evoluir juntos. Por isso, unimos nossos conhecimentos, criatividade e vontade de fazer acontecer para construir experiências cada vez melhores.</string>
+    <string name="sobre_nos_p3">Este aplicativo nasceu de uma ideia simples, mas com um propósito especial: criar uma solução útil, prática e pensada para facilitar a vida das pessoas.\nEstamos sempre buscando aprender, melhorar e transformar cada desafio em uma nova oportunidade de crescimento.\nSomos três pessoas, uma equipe e muitas ideias para transformar em realidade.</string>
+
+    <!-- Login -->
+    <string name="erro_credenciais">E-mail ou senha incorretos</string>
+    <string name="erro_email_nao_confirmado">Confirme seu e-mail antes de entrar</string>
+    <string name="erro_entrar">Não foi possível entrar. Tente novamente.</string>
+    <string name="erro_informe_senha">Informe sua senha</string>
+    <string name="erro_google_nao_configurado">Login com Google ainda não configurado</string>
+    <string name="erro_google">Não foi possível entrar com o Google.</string>
+    <string name="erro_google_sem_conta">Nenhuma conta Google encontrada no aparelho.</string>
+    <string name="erro_google_recusado">O servidor recusou o login com Google.</string>
+
+    <!-- Cadastro de usuário -->
+    <string name="cadastro_realizado">Cadastro realizado!</string>
+    <string name="cadastro_confirme_email">Cadastro realizado! Confirme seu e-mail para entrar.</string>
+    <string name="erro_email_existente">Este e-mail já está cadastrado</string>
+    <string name="erro_cadastrar_usuario">Não foi possível cadastrar. Tente novamente.</string>
+    <string name="erro_informe_nome">Informe seu nome</string>
+    <string name="erro_selecione_perfil">Selecione seu tipo de perfil</string>
+
+    <!-- Recuperação de senha -->
+    <string name="codigo_enviado">Se existir uma conta com %1$s, o código foi enviado. Confira também o spam.</string>
+    <string name="erro_muitos_pedidos">Muitos pedidos seguidos. Espere alguns minutos e tente de novo.</string>
+    <string name="erro_enviar_codigo">Não foi possível enviar o código. Tente novamente.</string>
+    <string name="erro_codigo_invalido">Código inválido ou expirado</string>
+    <string name="senha_alterada">Senha alterada! Você já está conectado.</string>
+    <string name="erro_senha_igual">A nova senha precisa ser diferente da atual</string>
+    <string name="erro_alterar_senha">Não foi possível alterar a senha. Tente novamente.</string>
+    <string name="erro_informe_codigo">Informe o código recebido</string>
+    <string name="erro_senhas_diferentes">As senhas não são iguais</string>
+
+    <!-- Perfil -->
+    <string name="perfil_cliente">Cliente</string>
+    <string name="perfil_vendedor">Vendedor</string>
+    <string name="erro_carregar_perfil">Não foi possível carregar seu perfil.</string>
+    <string name="foto_atualizada">Foto atualizada!</string>
+    <string name="erro_salvar_foto">Não foi possível salvar a foto.</string>
+    <string name="erro_sair">Não foi possível sair. Tente novamente.</string>
+
+    <!-- Cadastro de mercado / Selecionar local -->
+    <string name="confira_endereco">Confira o endereço preenchido</string>
+    <string name="erro_login_cadastrar_mercado">Entre na sua conta para cadastrar um mercado</string>
+    <string name="erro_conta_vendedor_mercado">Entre com uma conta de vendedor para cadastrar um mercado</string>
+    <string name="erro_endereco_nao_encontrado">Endereço não encontrado. Confira os dados ou escolha o local no mapa.</string>
+    <string name="mercado_cadastrado">Mercado cadastrado!</string>
+    <string name="erro_cnpj_existente">Este CNPJ já está cadastrado</string>
+    <string name="erro_apenas_vendedor_mercado">Apenas contas de vendedor podem cadastrar mercados</string>
+    <string name="erro_cadastrar_mercado">Não foi possível cadastrar o mercado. Tente novamente.</string>
+    <string name="erro_cep_nao_encontrado">CEP não encontrado</string>
+    <string name="endereco_preenchido">Endereço preenchido. Complete com o número.</string>
+    <string name="erro_mapa_nao_configurado">Mapa ainda não configurado</string>
+    <string name="erro_informe_nome_empresa">Informe o nome da empresa</string>
+    <string name="erro_informe_rua">Informe a rua</string>
+    <string name="erro_informe_bairro">Informe o bairro</string>
+    <string name="erro_informe_cidade">Informe a cidade</string>
+    <string name="erro_cnpj_tamanho">CNPJ deve ter 14 números</string>
+    <string name="erro_cep_tamanho">CEP deve ter 8 números</string>
+    <string name="procurando_endereco">Procurando endereço...</string>
+    <string name="endereco_nao_identificado">Endereço não identificado — você pode preencher os campos depois.</string>
+
+    <!-- Mercado específico -->
+    <string name="mercado_sem_precos">Esse mercado ainda não tem preços cadastrados.</string>
+    <string name="sem_produtos">Sem produtos</string>
+    <string name="erro_sem_app_mapas">Nenhum app de mapas encontrado</string>
+
+    <!-- Notificações -->
+    <string name="sem_promocoes">Nenhuma promoção no momento.</string>
+    <string name="promo_desconto_em">-%1$s%% em %2$s</string>
+    <string name="promo_ate">" · até %1$s"</string>
+    <string name="promo_precos">"%1$s  (antes %2$s)%3$s"</string>
+
+    <!-- Produto específico -->
+    <string name="erro_produto_nao_encontrado">Produto não encontrado.</string>
+    <string name="pesquise_produto">Pesquise um produto.</string>
+    <string name="nenhum_produto_para">Nenhum produto encontrado para \"%1$s\".</string>
+    <string name="resultados_para">Resultados para \"%1$s\"</string>
+    <string name="mostrando_primeiros">Mostrando os %1$d primeiros. Pesquise algo mais específico para refinar.</string>
+    <string name="produto_sem_precos">Nenhum mercado tem preço para esse produto ainda.</string>
+
+    <!-- Produtos do mercado -->
+    <string name="pesquise_em">Pesquise em %1$s</string>
+    <string name="preco_atualizado_agora">Preço atualizado agora mesmo</string>
+    <string name="preco_atualizado_minutos">Preço atualizado há %1$d min</string>
+    <plurals name="preco_atualizado_horas">
+        <item quantity="one">Preço atualizado há %1$d hora</item>
+        <item quantity="other">Preço atualizado há %1$d horas</item>
+    </plurals>
+    <plurals name="preco_atualizado_dias">
+        <item quantity="one">Preço atualizado há %1$d dia</item>
+        <item quantity="other">Preço atualizado há %1$d dias</item>
+    </plurals>
+    <string name="erro_verificar_mercado">Não foi possível verificar o mercado. Tente de novo.</string>
+    <string name="abra_categoria_para_cadastrar">Abra uma categoria do mercado para cadastrar produtos</string>
+    <string name="erro_so_dono">Só o vendedor dono deste mercado pode cadastrar produtos</string>
+    <string name="botao_sem_prazo">Sem prazo</string>
+    <string name="erro_carregar_preco">Não foi possível carregar o preço.</string>
+    <string name="confirmar_remover">Remover \"%1$s\" deste mercado? O produto continua nos outros mercados.</string>
+    <string name="produto_removido">Produto removido.</string>
+    <string name="erro_remover">Não foi possível remover. Tente de novo.</string>
+    <string name="erro_informe_nome_produto">Informe o nome do produto</string>
+    <string name="erro_preco_invalido">Preço inválido</string>
+    <string name="erro_promocao_maior">A promoção precisa ser menor que o preço normal</string>
+    <string name="produto_cadastrado">Produto cadastrado!</string>
+    <string name="preco_atualizado_ok">Preço atualizado!</string>
+    <string name="erro_produto_ja_no_mercado">Este produto já está à venda neste mercado. Toque e segure nele na lista para editar o preço.</string>
+    <string name="erro_salvar">Não foi possível salvar. Tente de novo.</string>
 </resources>

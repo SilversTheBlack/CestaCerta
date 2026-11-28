@@ -121,12 +121,12 @@ class SelecionarLocalActivity : AppCompatActivity() {
     // Endereço do ponto no centro do mapa (só para mostrar e preencher os campos)
     private fun descobrirEndereco(ponto: LatLng) {
         buscaEndereco?.cancel()
-        tvEndereco.text = "Procurando endereço..."
+        tvEndereco.text = getString(R.string.procurando_endereco)
         buscaEndereco = lifecycleScope.launch {
             val achado = geocoder { getFromLocation(ponto.latitude, ponto.longitude, 1)?.firstOrNull() }
             enderecoAtual = achado
             tvEndereco.text = achado?.getAddressLine(0)
-                ?: "Endereço não identificado — você pode preencher os campos depois."
+                ?: getString(R.string.endereco_nao_identificado)
         }
     }
 

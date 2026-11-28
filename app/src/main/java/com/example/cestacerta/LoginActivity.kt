@@ -86,13 +86,13 @@ class LoginActivity : AppCompatActivity() {
                 throw e
             } catch (e: AuthRestException) {
                 val mensagem = when (e.errorCode) {
-                    AuthErrorCode.InvalidCredentials -> "E-mail ou senha incorretos"
-                    AuthErrorCode.EmailNotConfirmed -> "Confirme seu e-mail antes de entrar"
-                    else -> "Não foi possível entrar. Tente novamente."
+                    AuthErrorCode.InvalidCredentials -> getString(R.string.erro_credenciais)
+                    AuthErrorCode.EmailNotConfirmed -> getString(R.string.erro_email_nao_confirmado)
+                    else -> getString(R.string.erro_entrar)
                 }
                 Toast.makeText(this@LoginActivity, mensagem, Toast.LENGTH_SHORT).show()
             } catch (e: Exception) {
-                Toast.makeText(this@LoginActivity, "Erro de conexão. Tente novamente.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@LoginActivity, getString(R.string.erro_conexao), Toast.LENGTH_SHORT).show()
             } finally {
                 botao.isEnabled = true
             }
@@ -109,7 +109,7 @@ class LoginActivity : AppCompatActivity() {
     private fun entrarComGoogle(botao: View) {
         val webClientId = BuildConfig.GOOGLE_WEB_CLIENT_ID
         if (webClientId.isBlank()) {
-            Toast.makeText(this, "Login com Google ainda não configurado", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.erro_google_nao_configurado), Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -137,7 +137,7 @@ class LoginActivity : AppCompatActivity() {
                 if (credencial !is CustomCredential ||
                     credencial.type != GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
                 ) {
-                    Toast.makeText(this@LoginActivity, "Não foi possível entrar com o Google.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@LoginActivity, getString(R.string.erro_google), Toast.LENGTH_SHORT).show()
                     return@launch
                 }
                 val tokenGoogle = GoogleIdTokenCredential.createFrom(credencial.data).idToken
@@ -153,13 +153,13 @@ class LoginActivity : AppCompatActivity() {
             } catch (e: GetCredentialCancellationException) {
                 // O usuário fechou a lista de contas: não faz nada
             } catch (e: NoCredentialException) {
-                Toast.makeText(this@LoginActivity, "Nenhuma conta Google encontrada no aparelho.", Toast.LENGTH_LONG).show()
+                Toast.makeText(this@LoginActivity, getString(R.string.erro_google_sem_conta), Toast.LENGTH_LONG).show()
             } catch (e: GetCredentialException) {
-                Toast.makeText(this@LoginActivity, "Não foi possível entrar com o Google.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@LoginActivity, getString(R.string.erro_google), Toast.LENGTH_SHORT).show()
             } catch (e: AuthRestException) {
-                Toast.makeText(this@LoginActivity, "O servidor recusou o login com Google.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@LoginActivity, getString(R.string.erro_google_recusado), Toast.LENGTH_SHORT).show()
             } catch (e: Exception) {
-                Toast.makeText(this@LoginActivity, "Erro de conexão. Tente novamente.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@LoginActivity, getString(R.string.erro_conexao), Toast.LENGTH_SHORT).show()
             } finally {
                 botao.isEnabled = true
             }
@@ -177,12 +177,12 @@ class LoginActivity : AppCompatActivity() {
         val senha = etSenha.text.toString()
 
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            etEmail.error = "E-mail inválido"
+            etEmail.error = getString(R.string.erro_email_invalido)
             etEmail.requestFocus()
             return false
         }
         if (senha.isEmpty()) {
-            etSenha.error = "Informe sua senha"
+            etSenha.error = getString(R.string.erro_informe_senha)
             etSenha.requestFocus()
             return false
         }

@@ -89,10 +89,10 @@ class BuscaActivity : AppCompatActivity() {
     private suspend fun buscar(texto: String, abrirSeUnico: Boolean) {
         limparResultados()
         if (texto.isEmpty()) {
-            mostrarStatus("Pesquise uma categoria, produto ou mercado.")
+            mostrarStatus(getString(R.string.busca_vazia))
             return
         }
-        mostrarStatus("Buscando...")
+        mostrarStatus(getString(R.string.buscando))
         try {
             // Busca na coluna nome_busca (nome sem acento, em minúsculas): "cafe" encontra "Café"
             val padrao = "%${semAcento(texto)}%"
@@ -135,7 +135,7 @@ class BuscaActivity : AppCompatActivity() {
 
             val total = categorias.size + mercados.size + produtos.size
             if (total == 0) {
-                mostrarStatus("Nada encontrado para \"$texto\".")
+                mostrarStatus(getString(R.string.busca_nada_encontrado, texto))
                 return
             }
             if (abrirSeUnico && total == 1) {
@@ -199,7 +199,7 @@ class BuscaActivity : AppCompatActivity() {
             } else {
                 produto.nome
             }
-        card.findViewById<TextView>(R.id.tvPreco).text = "Ver preços"
+        card.findViewById<TextView>(R.id.tvPreco).text = getString(R.string.ver_precos)
         // O molde de produto tem 22dp em cima; aqui os cards ficam mais juntos, como nas outras seções
         (card.layoutParams as ViewGroup.MarginLayoutParams).topMargin =
             (10 * resources.displayMetrics.density).toInt()
@@ -255,7 +255,7 @@ class BuscaActivity : AppCompatActivity() {
 
     // Mostra a mensagem de erro; ao tocar nela, tenta buscar de novo
     private fun mostrarErro(texto: String) {
-        tvStatusBusca.text = "Não foi possível buscar. Toque para tentar de novo."
+        tvStatusBusca.text = getString(R.string.erro_buscar)
         tvStatusBusca.visibility = View.VISIBLE
         tvStatusBusca.setOnClickListener { iniciarBusca(texto, abrirSeUnico = false) }
     }

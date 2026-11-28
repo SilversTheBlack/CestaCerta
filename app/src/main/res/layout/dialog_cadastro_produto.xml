@@ -138,7 +138,7 @@
             android:layout_height="96dp"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="24dp"
-            android:contentDescription="Foto do produto"
+            android:contentDescription="@string/desc_foto_produto"
             android:scaleType="fitCenter"
             android:visibility="gone" />
 

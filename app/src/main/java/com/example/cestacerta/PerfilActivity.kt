@@ -127,13 +127,13 @@ class PerfilActivity : AppCompatActivity() {
                 .decodeSingle<Perfil>()
             tvNome.text = perfil.nome
             ehVendedor = perfil.tipo == "vendedor"
-            tvTipoPerfil.text = if (ehVendedor) "Vendedor" else "Cliente"
+            tvTipoPerfil.text = if (ehVendedor) getString(R.string.perfil_vendedor) else getString(R.string.perfil_cliente)
             // Só vendedor pode cadastrar mercado (o banco também bloqueia cliente)
             btnCadastrarMercado.visibility = if (ehVendedor) View.VISIBLE else View.GONE
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Toast.makeText(this, "Não foi possível carregar seu perfil.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.erro_carregar_perfil), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -197,11 +197,11 @@ class PerfilActivity : AppCompatActivity() {
                     contentType = ContentType.Image.JPEG
                 }
                 BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.let { mostrarFoto(it) }
-                Toast.makeText(this@PerfilActivity, "Foto atualizada!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@PerfilActivity, getString(R.string.foto_atualizada), Toast.LENGTH_SHORT).show()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Toast.makeText(this@PerfilActivity, "Não foi possível salvar a foto.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@PerfilActivity, getString(R.string.erro_salvar_foto), Toast.LENGTH_SHORT).show()
             } finally {
                 ivFotoPerfil.isEnabled = true
             }
@@ -225,7 +225,7 @@ class PerfilActivity : AppCompatActivity() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Toast.makeText(this@PerfilActivity, "Não foi possível sair. Tente novamente.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@PerfilActivity, getString(R.string.erro_sair), Toast.LENGTH_SHORT).show()
             } finally {
                 botao.isEnabled = true
             }

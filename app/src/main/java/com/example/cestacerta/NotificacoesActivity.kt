@@ -52,7 +52,7 @@ class NotificacoesActivity : AppCompatActivity() {
     }
 
     private suspend fun carregarPromocoes() {
-        mostrarStatus("Carregando promoções...")
+        mostrarStatus(getString(R.string.carregando_promocoes))
         lista.visibility = View.GONE
         try {
             // Promoções que valem hoje, das mais recentes para as mais antigas.
@@ -75,7 +75,7 @@ class NotificacoesActivity : AppCompatActivity() {
             promocoes.forEach { lista.addView(criarCartao(it)) }
 
             if (promocoes.isEmpty()) {
-                mostrarStatus("Nenhuma promoção no momento.")
+                mostrarStatus(getString(R.string.sem_promocoes))
             } else {
                 tvStatus.visibility = View.GONE
                 lista.visibility = View.VISIBLE
@@ -93,14 +93,14 @@ class NotificacoesActivity : AppCompatActivity() {
         cartao.findViewById<ImageView>(R.id.ivLogoMercado).mostrarFotoProduto(promocao.imagemUrl)
         cartao.findViewById<TextView>(R.id.tvNomeMercado).text = promocao.empresaNome
         cartao.findViewById<TextView>(R.id.tvMensagem).text =
-            "-${promocao.desconto}% em ${promocao.produtoNome}"
+            getString(R.string.promo_desconto_em, promocao.desconto.toString(), promocao.produtoNome)
 
         // "R$ 3,50  (antes R$ 4,20) · até 12/12"
         val validade = promocao.promocaoAte
-            ?.let { " · até " + LocalDate.parse(it).format(formatoData) }
+            ?.let { getString(R.string.promo_ate, LocalDate.parse(it).format(formatoData)) }
             ?: ""
         cartao.findViewById<TextView>(R.id.tvPrecos).text =
-            "${formatoReal.format(promocao.precoPromocional)}  (antes ${formatoReal.format(promocao.preco)})$validade"
+            getString(R.string.promo_precos, formatoReal.format(promocao.precoPromocional), formatoReal.format(promocao.preco), validade)
 
         // Abre o produto, que mostra em quais mercados ele está mais barato
         cartao.setOnClickListener {
@@ -120,7 +120,7 @@ class NotificacoesActivity : AppCompatActivity() {
 
     // Mostra a mensagem de erro; ao tocar nela, tenta carregar de novo
     private fun mostrarErro() {
-        tvStatus.text = "Não foi possível carregar. Toque para tentar de novo."
+        tvStatus.text = getString(R.string.erro_carregar_tentar)
         tvStatus.visibility = View.VISIBLE
         tvStatus.setOnClickListener {
             lifecycleScope.launch { carregarPromocoes() }

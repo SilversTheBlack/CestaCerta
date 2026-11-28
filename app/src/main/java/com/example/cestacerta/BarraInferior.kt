@@ -52,7 +52,7 @@ fun AppCompatActivity.exigirLogin(acao: () -> Unit) {
         if (estaLogado()) {
             acao()
         } else {
-            Toast.makeText(this@exigirLogin, "Entre na sua conta para fazer isso", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this@exigirLogin, R.string.erro_exige_login, Toast.LENGTH_SHORT).show()
             abrirTela(LoginActivity::class.java)
         }
     }

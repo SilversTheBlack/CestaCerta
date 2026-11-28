@@ -72,7 +72,7 @@ class CategoriaActivity : AppCompatActivity() {
     }
 
     private suspend fun carregarRanking() {
-        mostrarStatus("Carregando mercados...")
+        mostrarStatus(getString(R.string.carregando_mercados))
         try {
             // PASSO 1: descobrir o id da categoria a partir do nome que veio da tela anterior.
             // SQL equivalente: select id, nome, icone from categorias where nome ilike 'Higiene' limit 1
@@ -85,7 +85,7 @@ class CategoriaActivity : AppCompatActivity() {
                 .decodeSingleOrNull<Categoria>()
 
             if (categoria == null) {
-                mostrarStatus("Categoria \"$nomeCategoria\" não encontrada.")
+                mostrarStatus(getString(R.string.erro_categoria_nao_encontrada, nomeCategoria))
                 return
             }
 
@@ -119,7 +119,7 @@ class CategoriaActivity : AppCompatActivity() {
                 posicao++
             }
             if (posicao == 0) {
-                mostrarStatus("Nenhum mercado tem preços nessa categoria ainda.")
+                mostrarStatus(getString(R.string.categoria_sem_precos))
             } else {
                 tvStatusRanking.visibility = View.GONE
             }
@@ -163,7 +163,7 @@ class CategoriaActivity : AppCompatActivity() {
 
     // Mostra a mensagem de erro; ao tocar nela, tenta carregar de novo
     private fun mostrarErro() {
-        tvStatusRanking.text = "Não foi possível carregar. Toque para tentar de novo."
+        tvStatusRanking.text = getString(R.string.erro_carregar_tentar)
         tvStatusRanking.visibility = View.VISIBLE
         tvStatusRanking.setOnClickListener {
             lifecycleScope.launch { carregarRanking() }

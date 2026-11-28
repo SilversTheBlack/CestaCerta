@@ -107,7 +107,7 @@ class ProdutosMercadoActivity : AppCompatActivity() {
         campoBusca = findViewById(R.id.campoBusca)
 
         findViewById<ImageView>(R.id.ivLogoMercado).setImageResource(logoMercado)
-        if (nomeCategoria.isNotEmpty()) campoBusca.hint = "Pesquise em $nomeCategoria"
+        if (nomeCategoria.isNotEmpty()) campoBusca.hint = getString(R.string.pesquise_em, nomeCategoria)
         tvAtualizado.visibility = View.INVISIBLE
 
         // Espera o usuário parar de digitar um pouco antes de buscar no banco
@@ -145,10 +145,10 @@ class ProdutosMercadoActivity : AppCompatActivity() {
     private suspend fun carregarProdutos() {
         val mercado = idMercado
         if (mercado == null) {
-            mostrarStatus("Mercado não encontrado.")
+            mostrarStatus(getString(R.string.erro_mercado_nao_encontrado))
             return
         }
-        mostrarStatus("Carregando produtos...")
+        mostrarStatus(getString(R.string.carregando_produtos))
         try {
             // PASSO 1 (só na primeira vez): descobrir o id da categoria pelo nome.
             resolverCategoria()
@@ -269,13 +269,16 @@ class ProdutosMercadoActivity : AppCompatActivity() {
             return
         }
         val passou = Duration.between(maisRecente, OffsetDateTime.now())
-        val texto = when {
-            passou.toMinutes() < 1 -> "agora mesmo"
-            passou.toMinutes() < 60 -> "há ${passou.toMinutes()} min"
-            passou.toHours() < 24 -> if (passou.toHours() == 1L) "há 1 hora" else "há ${passou.toHours()} horas"
-            else -> if (passou.toDays() == 1L) "há 1 dia" else "há ${passou.toDays()} dias"
+        tvAtualizado.text = when {
+            passou.toMinutes() < 1 -> getString(R.string.preco_atualizado_agora)
+            passou.toMinutes() < 60 -> getString(R.string.preco_atualizado_minutos, passou.toMinutes())
+            passou.toHours() < 24 -> resources.getQuantityString(
+                R.plurals.preco_atualizado_horas, passou.toHours().toInt(), passou.toHours()
+            )
+            else -> resources.getQuantityString(
+                R.plurals.preco_atualizado_dias, passou.toDays().toInt(), passou.toDays()
+            )
         }
-        tvAtualizado.text = "Preço atualizado $texto"
         tvAtualizado.visibility = View.VISIBLE
     }
 
@@ -287,7 +290,7 @@ class ProdutosMercadoActivity : AppCompatActivity() {
 
     // Mostra a mensagem de erro; ao tocar nela, tenta carregar de novo
     private fun mostrarErro() {
-        tvListaVazia.text = "Não foi possível carregar. Toque para tentar de novo."
+        tvListaVazia.text = getString(R.string.erro_carregar_tentar)
         tvListaVazia.visibility = View.VISIBLE
         tvListaVazia.setOnClickListener { iniciarBusca(0) }
     }
@@ -326,11 +329,11 @@ class ProdutosMercadoActivity : AppCompatActivity() {
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Toast.makeText(this, "Não foi possível verificar o mercado. Tente de novo.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.erro_verificar_mercado), Toast.LENGTH_SHORT).show()
             return
         }
         if (mercado == null || categoria == null) {
-            Toast.makeText(this, "Abra uma categoria do mercado para cadastrar produtos", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.abra_categoria_para_cadastrar), Toast.LENGTH_SHORT).show()
             return
         }
         when (verificarDono()) {
@@ -338,8 +341,8 @@ class ProdutosMercadoActivity : AppCompatActivity() {
                 tvDicaDono.visibility = View.VISIBLE
                 abrirPopupProduto(mercado, categoria, null)
             }
-            false -> Toast.makeText(this, "Só o vendedor dono deste mercado pode cadastrar produtos", Toast.LENGTH_LONG).show()
-            null -> Toast.makeText(this, "Não foi possível verificar o mercado. Tente de novo.", Toast.LENGTH_SHORT).show()
+            false -> Toast.makeText(this, getString(R.string.erro_so_dono), Toast.LENGTH_LONG).show()
+            null -> Toast.makeText(this, getString(R.string.erro_verificar_mercado), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -426,7 +429,7 @@ class ProdutosMercadoActivity : AppCompatActivity() {
             )
             calendario.datePicker.minDate =
                 LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
-            calendario.setButton(DialogInterface.BUTTON_NEUTRAL, "Sem prazo") { _, _ ->
+            calendario.setButton(DialogInterface.BUTTON_NEUTRAL, getString(R.string.botao_sem_prazo)) { _, _ ->
                 promocaoAte = null
                 tvPromocaoAte.text = ""
             }
@@ -503,26 +506,26 @@ class ProdutosMercadoActivity : AppCompatActivity() {
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    Toast.makeText(this@ProdutosMercadoActivity, "Não foi possível carregar o preço.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@ProdutosMercadoActivity, getString(R.string.erro_carregar_preco), Toast.LENGTH_SHORT).show()
                     dialog.dismiss()
                 }
             }
 
             btnRemover.setOnClickListener {
                 AlertDialog.Builder(this)
-                    .setMessage("Remover \"${existente.nome}\" deste mercado? O produto continua nos outros mercados.")
-                    .setNegativeButton("Cancelar", null)
-                    .setPositiveButton("Remover") { _, _ ->
+                    .setMessage(getString(R.string.confirmar_remover, existente.nome))
+                    .setNegativeButton(R.string.cancelar, null)
+                    .setPositiveButton(R.string.remover) { _, _ ->
                         lifecycleScope.launch {
                             try {
                                 removerDoMercado(existente.produtoId, mercado)
-                                Toast.makeText(this@ProdutosMercadoActivity, "Produto removido.", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(this@ProdutosMercadoActivity, getString(R.string.produto_removido), Toast.LENGTH_SHORT).show()
                                 dialog.dismiss()
                                 iniciarBusca(0)
                             } catch (e: CancellationException) {
                                 throw e
                             } catch (e: Exception) {
-                                Toast.makeText(this@ProdutosMercadoActivity, "Não foi possível remover. Tente de novo.", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(this@ProdutosMercadoActivity, getString(R.string.erro_remover), Toast.LENGTH_SHORT).show()
                             }
                         }
                     }
@@ -537,22 +540,22 @@ class ProdutosMercadoActivity : AppCompatActivity() {
             val promocional = if (textoPromocional.isEmpty()) null else converterPreco(textoPromocional)
 
             if (existente == null && nome.isEmpty()) {
-                etNome.error = "Informe o nome do produto"
+                etNome.error = getString(R.string.erro_informe_nome_produto)
                 etNome.requestFocus()
                 return@setOnClickListener
             }
             if (preco == null || preco <= 0) {
-                etPreco.error = "Preço inválido"
+                etPreco.error = getString(R.string.erro_preco_invalido)
                 etPreco.requestFocus()
                 return@setOnClickListener
             }
             if (textoPromocional.isNotEmpty() && (promocional == null || promocional <= 0)) {
-                etPromocional.error = "Preço inválido"
+                etPromocional.error = getString(R.string.erro_preco_invalido)
                 etPromocional.requestFocus()
                 return@setOnClickListener
             }
             if (promocional != null && promocional >= preco) {
-                etPromocional.error = "A promoção precisa ser menor que o preço normal"
+                etPromocional.error = getString(R.string.erro_promocao_maior)
                 etPromocional.requestFocus()
                 return@setOnClickListener
             }
@@ -567,10 +570,10 @@ class ProdutosMercadoActivity : AppCompatActivity() {
                     }
                     if (existente == null) {
                         salvarProdutoNovo(mercado, categoria!!, nome, produtoEscolhido, preco, promocional, ate, foto)
-                        Toast.makeText(this@ProdutosMercadoActivity, "Produto cadastrado!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@ProdutosMercadoActivity, getString(R.string.produto_cadastrado), Toast.LENGTH_SHORT).show()
                     } else {
                         salvarEdicao(mercado, existente, preco, promocional, ate, foto)
-                        Toast.makeText(this@ProdutosMercadoActivity, "Preço atualizado!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@ProdutosMercadoActivity, getString(R.string.preco_atualizado_ok), Toast.LENGTH_SHORT).show()
                     }
                     dialog.dismiss()
                     iniciarBusca(0)
@@ -579,14 +582,14 @@ class ProdutosMercadoActivity : AppCompatActivity() {
                 } catch (e: PostgrestRestException) {
                     btnSalvar.isEnabled = true
                     val mensagem = if (e.code == "23505") {
-                        "Este produto já está à venda neste mercado. Toque e segure nele na lista para editar o preço."
+                        getString(R.string.erro_produto_ja_no_mercado)
                     } else {
-                        "Não foi possível salvar. Tente de novo."
+                        getString(R.string.erro_salvar)
                     }
                     Toast.makeText(this@ProdutosMercadoActivity, mensagem, Toast.LENGTH_LONG).show()
                 } catch (e: Exception) {
                     btnSalvar.isEnabled = true
-                    Toast.makeText(this@ProdutosMercadoActivity, "Não foi possível salvar. Tente de novo.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@ProdutosMercadoActivity, getString(R.string.erro_salvar), Toast.LENGTH_SHORT).show()
                 }
             }
         }

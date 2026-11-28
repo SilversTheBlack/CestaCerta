@@ -36,14 +36,14 @@
                     android:id="@+id/imgLogo"
                     android:layout_width="72dp"
                     android:layout_height="72dp"
-                    android:contentDescription="Logo do Cesta Certa"
+                    android:contentDescription="@string/desc_logo"
                     android:src="@drawable/logo" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
-                    android:text="Cesta Certa"
+                    android:text="@string/nome_marca"
                     android:textColor="@color/verde"
                     android:textSize="24sp"
                     android:textStyle="bold" />
@@ -54,7 +54,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:text="Sobre Nós"
+                android:text="@string/sobre_nos_titulo"
                 android:textColor="@color/black"
                 android:textSize="20sp"
                 android:textStyle="bold" />
@@ -65,7 +65,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
                 android:gravity="center"
-                android:text="Somos um time formado por Gabriel Lopes, Gabriel Silva e Larissa Caetano, três pessoas apaixonadas por tecnologia, aprendizado e por transformar ideias em soluções que possam fazer a diferença no dia a dia."
+                android:text="@string/sobre_nos_p1"
                 android:textColor="@color/black"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -76,7 +76,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:gravity="center"
-                android:text="Acreditamos que cada projeto é uma oportunidade de aprender algo novo, enfrentar desafios e evoluir juntos. Por isso, unimos nossos conhecimentos, criatividade e vontade de fazer acontecer para construir experiências cada vez melhores."
+                android:text="@string/sobre_nos_p2"
                 android:textColor="@color/black"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -87,7 +87,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:gravity="center"
-                android:text="Este aplicativo nasceu de uma ideia simples, mas com um propósito especial: criar uma solução útil, prática e pensada para facilitar a vida das pessoas.\nEstamos sempre buscando aprender, melhorar e transformar cada desafio em uma nova oportunidade de crescimento.\nSomos três pessoas, uma equipe e muitas ideias para transformar em realidade."
+                android:text="@string/sobre_nos_p3"
                 android:textColor="@color/black"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -111,7 +111,7 @@
             android:padding="18dp"
             android:scaleType="fitCenter"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Início"
+            android:contentDescription="@string/nav_inicio"
             android:src="@drawable/nav_inicio" />
 
         <View
@@ -127,7 +127,7 @@
             android:padding="18dp"
             android:scaleType="fitCenter"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Notificações"
+            android:contentDescription="@string/nav_notificacoes"
             android:src="@drawable/nav_notificacoes" />
 
         <View
@@ -143,7 +143,7 @@
             android:padding="18dp"
             android:scaleType="fitCenter"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Sobre nós"
+            android:contentDescription="@string/nav_sobre_nos"
             android:src="@drawable/nav_sobre"
             android:tint="#F57C00" />
 
@@ -160,7 +160,7 @@
             android:padding="18dp"
             android:scaleType="fitCenter"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Perfil"
+            android:contentDescription="@string/nav_perfil"
             android:src="@drawable/nav_perfil" />
     </LinearLayout>
 

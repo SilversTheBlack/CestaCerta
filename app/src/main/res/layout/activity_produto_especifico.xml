@@ -97,7 +97,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:gravity="center"
-                    android:text="Carregando mercados..."
+                    android:text="@string/carregando_mercados"
                     android:textColor="#666666"
                     android:textSize="13sp" />
 

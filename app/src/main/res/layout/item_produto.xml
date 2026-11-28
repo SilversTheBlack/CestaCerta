@@ -18,7 +18,7 @@
         android:id="@+id/ivProduto"
         android:layout_width="52dp"
         android:layout_height="52dp"
-        android:contentDescription="Foto do produto"
+        android:contentDescription="@string/desc_foto_produto"
         android:scaleType="fitCenter"
         tools:src="@drawable/ic_produto" />
 

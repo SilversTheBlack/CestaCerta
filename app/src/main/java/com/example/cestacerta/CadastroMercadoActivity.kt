@@ -77,7 +77,7 @@ class CadastroMercadoActivity : AppCompatActivity() {
                 ultimoCepBuscado = it.filter { c -> c.isDigit() }
                 etCep.setText(it)
             }
-            Toast.makeText(this, "Confira o endereço preenchido", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.confira_endereco), Toast.LENGTH_SHORT).show()
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -121,7 +121,7 @@ class CadastroMercadoActivity : AppCompatActivity() {
         lifecycleScope.launch {
             supabase.auth.awaitInitialization()
             if (!estaLogado()) {
-                Toast.makeText(this@CadastroMercadoActivity, "Entre na sua conta para cadastrar um mercado", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@CadastroMercadoActivity, getString(R.string.erro_login_cadastrar_mercado), Toast.LENGTH_SHORT).show()
                 startActivity(Intent(this@CadastroMercadoActivity, LoginActivity::class.java))
                 finish()
             }
@@ -143,7 +143,7 @@ class CadastroMercadoActivity : AppCompatActivity() {
                 supabase.auth.awaitInitialization()
                 val usuario = supabase.auth.currentUserOrNull()
                 if (usuario == null) {
-                    mostrar("Entre com uma conta de vendedor para cadastrar um mercado")
+                    mostrar(getString(R.string.erro_conta_vendedor_mercado))
                     return@launch
                 }
 
@@ -151,7 +151,7 @@ class CadastroMercadoActivity : AppCompatActivity() {
                 val (latitude, longitude) = localDoMapa
                     ?: buscarCoordenadas(endereco)?.let { Pair(it.latitude, it.longitude) }
                     ?: run {
-                        mostrar("Endereço não encontrado. Confira os dados ou escolha o local no mapa.")
+                        mostrar(getString(R.string.erro_endereco_nao_encontrado))
                         return@launch
                     }
 
@@ -165,20 +165,20 @@ class CadastroMercadoActivity : AppCompatActivity() {
                         longitude = longitude
                     )
                 )
-                mostrar("Mercado cadastrado!")
+                mostrar(getString(R.string.mercado_cadastrado))
                 finish()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: PostgrestRestException) {
                 mostrar(
                     when (e.code) {
-                        "23505" -> "Este CNPJ já está cadastrado"
-                        "42501" -> "Apenas contas de vendedor podem cadastrar mercados"
-                        else -> "Não foi possível cadastrar o mercado. Tente novamente."
+                        "23505" -> getString(R.string.erro_cnpj_existente)
+                        "42501" -> getString(R.string.erro_apenas_vendedor_mercado)
+                        else -> getString(R.string.erro_cadastrar_mercado)
                     }
                 )
             } catch (e: Exception) {
-                mostrar("Erro de conexão. Tente novamente.")
+                mostrar(getString(R.string.erro_conexao))
             } finally {
                 botao.isEnabled = true
             }
@@ -207,7 +207,7 @@ class CadastroMercadoActivity : AppCompatActivity() {
         }
 
         if (endereco.erro) {
-            etCep.error = "CEP não encontrado"
+            etCep.error = getString(R.string.erro_cep_nao_encontrado)
             return
         }
         // A rua vem sem número: deixa o cursor no fim para o vendedor completar
@@ -216,12 +216,12 @@ class CadastroMercadoActivity : AppCompatActivity() {
         if (endereco.localidade.isNotBlank()) etCidade.setText(endereco.localidade)
         etRua.requestFocus()
         etRua.setSelection(etRua.text.length)
-        Toast.makeText(this, "Endereço preenchido. Complete com o número.", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, getString(R.string.endereco_preenchido), Toast.LENGTH_SHORT).show()
     }
 
     private fun abrirMapa() {
         if (BuildConfig.MAPS_API_KEY.isBlank()) {
-            Toast.makeText(this, "Mapa ainda não configurado", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.erro_mapa_nao_configurado), Toast.LENGTH_SHORT).show()
             return
         }
         val abrir = Intent(this, SelecionarLocalActivity::class.java)
@@ -262,10 +262,10 @@ class CadastroMercadoActivity : AppCompatActivity() {
 
     private fun validarCampos(): Boolean {
         val obrigatorios = listOf(
-            etNomeEmpresa to "Informe o nome da empresa",
-            etRua to "Informe a rua",
-            etBairro to "Informe o bairro",
-            etCidade to "Informe a cidade"
+            etNomeEmpresa to getString(R.string.erro_informe_nome_empresa),
+            etRua to getString(R.string.erro_informe_rua),
+            etBairro to getString(R.string.erro_informe_bairro),
+            etCidade to getString(R.string.erro_informe_cidade)
         )
         for ((campo, mensagem) in obrigatorios) {
             if (campo.text.toString().isBlank()) {
@@ -277,13 +277,13 @@ class CadastroMercadoActivity : AppCompatActivity() {
 
         val cnpj = etCnpj.text.toString().filter { it.isDigit() }
         if (cnpj.isNotEmpty() && cnpj.length != 14) {
-            etCnpj.error = "CNPJ deve ter 14 números"
+            etCnpj.error = getString(R.string.erro_cnpj_tamanho)
             etCnpj.requestFocus()
             return false
         }
         val cep = etCep.text.toString().filter { it.isDigit() }
         if (cep.isNotEmpty() && cep.length != 8) {
-            etCep.error = "CEP deve ter 8 números"
+            etCep.error = getString(R.string.erro_cep_tamanho)
             etCep.requestFocus()
             return false
         }
